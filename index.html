@@ -677,9 +677,6 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. 연구실 데이터 (필요할 때 이 객체 안의 값만 수정하세요)
-    // =========================================================================
     const LAB_DATA = {
       pi: {
         photo: "./professor.jpg",
@@ -731,20 +728,12 @@
         },
       ],
 
-      // 조성국 교수님 단독 기준 저자 필터 (교수님이 저자로 들어간 논문만 수집)
-      piAuthorNames: [
-        "sung-gook cho",
-        "sung gook cho",
-        "seong-kuk cho",
-        "seong kuk cho",
-      ],
-
-      // 논문 저자 목록에서 굵게(bold) 강조할 이름
       highlightAuthors: [
         "sung-gook cho",
         "sung gook cho",
         "seong-kuk cho",
         "seong kuk cho",
+        "s g cho",
         "ashfaq ali khan",
         "kwon-jung kim",
         "kwon jung kim",
@@ -754,78 +743,18 @@
         "dong hyun moon",
       ],
 
-      // 소속 기관 참고 키워드 (국립한국교통대, 경희대, Texas A&M 등)
-      affiliationKeywords: [
-        "korea national university of transportation",
-        "한국교통대학교",
-        "kyung hee",
-        "경희",
-        "texas a&m",
-      ],
-
-      // 생명과학/바이오/세포/유전학 분야 포함 키워드
-      bioKeywords: [
-        "cell",
-        "cells",
-        "cellular",
-        "gene",
-        "genes",
-        "genetic",
-        "genetics",
-        "genomic",
-        "protein",
-        "receptor",
-        "gpcr",
-        "gpr124",
-        "adgra2",
-        "pkd1",
-        "cancer",
-        "tumor",
-        "tumour",
-        "carcinoma",
-        "lung",
-        "signaling",
-        "signalling",
-        "expression",
-        "apoptosis",
-        "proliferation",
-        "metastasis",
-        "angiogenesis",
-        "biotechnology",
-        "molecular",
-        "biology",
-        "medicine",
-        "clinical",
-        "therapy",
-        "antimicrobial",
-        "cytotoxicity",
-      ],
-
-      // 컴퓨팅/CS/공학 잡음 제외 키워드
       excludeKeywords: [
         "neural network",
         "deep learning",
         "machine learning",
-        "reinforcement learning",
         "computer vision",
         "cloud computing",
-        "edge computing",
-        "internet of things",
-        "iot",
         "blockchain",
-        "cryptocurrency",
-        "software engineering",
-        "compiler",
-        "database",
-        "wireless sensor",
-        "5g",
-        "6g",
-        "autonomous vehicle",
-        "radar",
-        "antenna",
-        "photovoltaic",
-        "solar cell",
-        "battery management",
+        "astronomy",
+        "astrophysics",
+        "civil engineering",
+        "bridge",
+        "concrete",
       ],
     };
 
@@ -889,9 +818,10 @@
         membersHeading: "연구원",
         pubTitle: "논문 실적",
         pubSub:
-          "조성국 교수(Sung-Gook Cho) 저자 기준으로 색인된 생명·세포·유전학 분야 문헌을 자동으로 불러옵니다. (PubMed 전체 목록도 우측 버튼에서 바로 확인하실 수 있습니다.)",
-        pubLoading: "조성국 교수님 논문 목록을 불러오는 중입니다...",
-        pubEmpty: "조건에 맞는 논문이 없습니다. 우측 PubMed 버튼에서 Sung-Gook Cho 전체 목록을 확인하실 수 있습니다.",
+          "Sung-Gook Cho 기준으로 색인된 문헌을 불러옵니다. (PubMed 전체 목록도 우측 버튼에서 바로 확인하실 수 있습니다.)",
+        pubLoading: "논문 목록을 불러오는 중입니다...",
+        pubEmpty:
+          "OpenAlex에서 자동 조회된 문헌이 없습니다. 우측 PubMed 버튼에서 Sung-Gook Cho 전체 목록을 확인하실 수 있습니다.",
         pubCount: (n) => `총 ${n}편의 논문이 조회되었습니다.`,
         refreshPubsBtn: "새로고침",
         joinTitle: "연구실 지원 및 문의",
@@ -972,9 +902,10 @@
         membersHeading: "Current Members",
         pubTitle: "Publications",
         pubSub:
-          "Displays life-science and cell-biology publications authored by Prof. Sung-Gook Cho (including co-authored lab works).",
+          "Fetches indexed works for Sung-Gook Cho. You can also view the full list directly on PubMed.",
         pubLoading: "Loading publications...",
-        pubEmpty: "No matching publications found. You can also browse Sung-Gook Cho directly on PubMed.",
+        pubEmpty:
+          "No works returned automatically via OpenAlex. You can also browse Sung-Gook Cho directly on PubMed.",
         pubCount: (n) => `${n} publications retrieved.`,
         refreshPubsBtn: "Refresh",
         joinTitle: "Join Our Lab & Contact",
@@ -1131,21 +1062,29 @@
       return (str || "")
         .toLowerCase()
         .replace(/\./g, "")
+        .replace(/,/g, "")
         .replace(/\s+/g, " ")
         .trim();
     }
 
-    function isRelevantLabPublication(work) {
+    function isPiMatchedAuthorName(rawName) {
+      const n = normalizeName(rawName);
+      if (!n) return false;
+      return (
+        n.includes("sung-gook cho") ||
+        n.includes("sung gook cho") ||
+        n.includes("seong-kuk cho") ||
+        n.includes("seong kuk cho") ||
+        n === "cho sg" ||
+        n === "sg cho" ||
+        n === "s g cho"
+      );
+    }
+
+    function isAllowedWork(work) {
       const authorships = work.authorships || [];
-      const piSet = new Set(LAB_DATA.piAuthorNames.map(normalizeName));
-
-      // 1) 조성국 교수님(Sung-Gook Cho / Seong-Kuk Cho)이 실제 저자에 포함된 논문만 통과
-      const hasPiAuthor = authorships.some((a) => {
-        const norm = normalizeName(a.author?.display_name || "");
-        return piSet.has(norm);
-      });
-
-      if (!hasPiAuthor) return false;
+      const hasPi = authorships.some((a) => isPiMatchedAuthorName(a.author?.display_name || ""));
+      if (!hasPi) return false;
 
       const titleText = (work.title || "").toLowerCase();
       const venueText = (
@@ -1156,31 +1095,11 @@
       const conceptsText = (work.concepts || [])
         .map((c) => (c.display_name || "").toLowerCase())
         .join(" ");
-      const affilText = authorships
-        .flatMap((a) => [
-          ...(a.raw_affiliation_strings || []),
-          ...(a.institutions || []).map((inst) => inst.display_name || ""),
-        ])
-        .join(" ")
-        .toLowerCase();
+      const combined = `${titleText} ${venueText} ${conceptsText}`;
 
-      const combined = `${titleText} ${venueText} ${conceptsText} ${affilText}`;
-
-      // 2) 명백한 컴퓨팅/공학 잡음 제외
-      const hasExcluded = LAB_DATA.excludeKeywords.some(
+      return !LAB_DATA.excludeKeywords.some(
         (kw) => kw && combined.includes(kw.toLowerCase())
       );
-      if (hasExcluded) return false;
-
-      // 3) 소속 기관 또는 생명/세포/유전학 키워드 포함 여부 확인
-      const hasAffiliation = LAB_DATA.affiliationKeywords.some(
-        (kw) => kw && affilText.includes(kw.toLowerCase())
-      );
-      const hasBio = LAB_DATA.bioKeywords.some(
-        (kw) => kw && `${titleText} ${venueText} ${conceptsText}`.includes(kw.toLowerCase())
-      );
-
-      return hasAffiliation || hasBio;
     }
 
     function formatAuthorsWithHighlight(authorships) {
@@ -1190,9 +1109,9 @@
         .filter(Boolean)
         .map((name) => {
           const safe = escapeHtml(name);
-          return highlightSet.has(normalizeName(name))
-            ? `<strong>${safe}</strong>`
-            : safe;
+          const norm = normalizeName(name);
+          const isHighlight = highlightSet.has(norm) || isPiMatchedAuthorName(name);
+          return isHighlight ? `<strong>${safe}</strong>` : safe;
         })
         .join(", ");
     }
@@ -1204,10 +1123,9 @@
       statusEl.textContent = t.pubLoading;
 
       try {
-        // 조성국 교수님 단독 기준 쿼리만 사용 (Ashfaq Ali Khan 공저 논문도 교수님이 함께 저자로 들어가 있으므로 자동 포함)
         const queries = [
-          `"Sung-Gook Cho"`,
-          `"Seong-Kuk Cho"`,
+          "Sung-Gook Cho",
+          "Seong-Kuk Cho",
         ];
 
         const requests = queries.map((q) =>
@@ -1223,7 +1141,7 @@
 
         for (const data of responses) {
           for (const work of data.results || []) {
-            if (work && work.id && !byId.has(work.id) && isRelevantLabPublication(work)) {
+            if (work && work.id && !byId.has(work.id) && isAllowedWork(work)) {
               byId.set(work.id, work);
             }
           }
