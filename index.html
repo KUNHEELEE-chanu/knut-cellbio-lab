@@ -731,15 +731,20 @@
         },
       ],
 
-      // 실제 저자명 일치 확인용 이름 목록 (소문자 비교)
-      targetAuthors: [
+      // 조성국 교수님 단독 기준 저자 필터 (교수님이 저자로 들어간 논문만 수집)
+      piAuthorNames: [
         "sung-gook cho",
         "sung gook cho",
         "seong-kuk cho",
         "seong kuk cho",
-        "s.-g. cho",
-        "s. g. cho",
-        "cho sg",
+      ],
+
+      // 논문 저자 목록에서 굵게(bold) 강조할 이름
+      highlightAuthors: [
+        "sung-gook cho",
+        "sung gook cho",
+        "seong-kuk cho",
+        "seong kuk cho",
         "ashfaq ali khan",
         "kwon-jung kim",
         "kwon jung kim",
@@ -758,7 +763,7 @@
         "texas a&m",
       ],
 
-      // 생명과학/바이오/세포/유전학 분야 포함 키워드 (논문 제목 + 개념어 기준)
+      // 생명과학/바이오/세포/유전학 분야 포함 키워드
       bioKeywords: [
         "cell",
         "cells",
@@ -884,10 +889,10 @@
         membersHeading: "연구원",
         pubTitle: "논문 실적",
         pubSub:
-          "Sung-Gook Cho 및 연구진 명의로 색인된 문헌 중 생명·세포·유전학 분야 논문을 선별해 표시합니다. (PubMed에서 Sung-Gook Cho 전체 목록도 바로 확인 가능합니다.)",
-        pubLoading: "생명과학 분야 논문을 선별하여 불러오는 중입니다...",
+          "조성국 교수(Sung-Gook Cho) 저자 기준으로 색인된 생명·세포·유전학 분야 문헌을 자동으로 불러옵니다. (PubMed 전체 목록도 우측 버튼에서 바로 확인하실 수 있습니다.)",
+        pubLoading: "조성국 교수님 논문 목록을 불러오는 중입니다...",
         pubEmpty: "조건에 맞는 논문이 없습니다. 우측 PubMed 버튼에서 Sung-Gook Cho 전체 목록을 확인하실 수 있습니다.",
-        pubCount: (n) => `총 ${n}편의 생명·세포생물학 관련 문헌이 조회되었습니다.`,
+        pubCount: (n) => `총 ${n}편의 논문이 조회되었습니다.`,
         refreshPubsBtn: "새로고침",
         joinTitle: "연구실 지원 및 문의",
         joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
@@ -967,10 +972,10 @@
         membersHeading: "Current Members",
         pubTitle: "Publications",
         pubSub:
-          "Displays life-science and cell-biology publications matched to Sung-Gook Cho and lab members while filtering out unrelated computing/CS entries.",
-        pubLoading: "Filtering and loading life-science publications...",
+          "Displays life-science and cell-biology publications authored by Prof. Sung-Gook Cho (including co-authored lab works).",
+        pubLoading: "Loading publications...",
         pubEmpty: "No matching publications found. You can also browse Sung-Gook Cho directly on PubMed.",
-        pubCount: (n) => `${n} life-science publications retrieved.`,
+        pubCount: (n) => `${n} publications retrieved.`,
         refreshPubsBtn: "Refresh",
         joinTitle: "Join Our Lab & Contact",
         joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
@@ -1132,15 +1137,15 @@
 
     function isRelevantLabPublication(work) {
       const authorships = work.authorships || [];
-      const targetSet = new Set(LAB_DATA.targetAuthors.map(normalizeName));
+      const piSet = new Set(LAB_DATA.piAuthorNames.map(normalizeName));
 
-      // 1) 실제 저자 목록에 교수님 또는 연구진이 들어있는지 확인
-      const hasMatchedAuthor = authorships.some((a) => {
+      // 1) 조성국 교수님(Sung-Gook Cho / Seong-Kuk Cho)이 실제 저자에 포함된 논문만 통과
+      const hasPiAuthor = authorships.some((a) => {
         const norm = normalizeName(a.author?.display_name || "");
-        return targetSet.has(norm);
+        return piSet.has(norm);
       });
 
-      if (!hasMatchedAuthor) return false;
+      if (!hasPiAuthor) return false;
 
       const titleText = (work.title || "").toLowerCase();
       const venueText = (
@@ -1179,13 +1184,13 @@
     }
 
     function formatAuthorsWithHighlight(authorships) {
-      const targetSet = new Set(LAB_DATA.targetAuthors.map(normalizeName));
+      const highlightSet = new Set(LAB_DATA.highlightAuthors.map(normalizeName));
       return (authorships || [])
         .map((a) => a.author?.display_name)
         .filter(Boolean)
         .map((name) => {
           const safe = escapeHtml(name);
-          return targetSet.has(normalizeName(name))
+          return highlightSet.has(normalizeName(name))
             ? `<strong>${safe}</strong>`
             : safe;
         })
@@ -1199,14 +1204,10 @@
       statusEl.textContent = t.pubLoading;
 
       try {
-        // 다른 "Cho" 저자와 섞이지 않도록 교수님/연구원 이름 위주로만 조회
+        // 조성국 교수님 단독 기준 쿼리만 사용 (Ashfaq Ali Khan 공저 논문도 교수님이 함께 저자로 들어가 있으므로 자동 포함)
         const queries = [
           `"Sung-Gook Cho"`,
           `"Seong-Kuk Cho"`,
-          `"Ashfaq Ali Khan"`,
-          `"Kwon-Jung Kim"`,
-          `"Kun-Hee Lee"`,
-          `"Dong-Hyun Moon"`,
         ];
 
         const requests = queries.map((q) =>
