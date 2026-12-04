@@ -644,7 +644,7 @@
               href="https://pubmed.ncbi.nlm.nih.gov/?term=sung-gook+cho"
               target="_blank"
               rel="noopener noreferrer"
-            >PubMed ↗</a>
+            >PubMed (Sung-Gook Cho) ↗</a>
             <button
               type="button"
               class="btn btn-secondary"
@@ -731,28 +731,96 @@
         },
       ],
 
-      // 저자명 강조 표기용 이름 목록
+      // 실제 저자명 일치 확인용 이름 목록 (소문자 비교)
       targetAuthors: [
-        "Sung-Gook Cho",
-        "Seong-Kuk Cho",
-        "Cho SG",
-        "S.-G. Cho",
-        "Ashfaq Ali Khan",
-        "Kwon-Jung Kim",
-        "Kun-Hee Lee",
-        "Dong-Hyun Moon",
+        "sung-gook cho",
+        "sung gook cho",
+        "seong-kuk cho",
+        "seong kuk cho",
+        "s.-g. cho",
+        "s. g. cho",
+        "cho sg",
+        "ashfaq ali khan",
+        "kwon-jung kim",
+        "kwon jung kim",
+        "kun-hee lee",
+        "kun hee lee",
+        "dong-hyun moon",
+        "dong hyun moon",
       ],
 
-      // 동명이인 제외용 키워드 (제목/분야에 명백히 다른 분야 단어가 있을 때만 제외)
+      // 소속 기관 참고 키워드 (국립한국교통대, 경희대, Texas A&M 등)
+      affiliationKeywords: [
+        "korea national university of transportation",
+        "한국교통대학교",
+        "kyung hee",
+        "경희",
+        "texas a&m",
+      ],
+
+      // 생명과학/바이오/세포/유전학 분야 포함 키워드 (논문 제목 + 개념어 기준)
+      bioKeywords: [
+        "cell",
+        "cells",
+        "cellular",
+        "gene",
+        "genes",
+        "genetic",
+        "genetics",
+        "genomic",
+        "protein",
+        "receptor",
+        "gpcr",
+        "gpr124",
+        "adgra2",
+        "pkd1",
+        "cancer",
+        "tumor",
+        "tumour",
+        "carcinoma",
+        "lung",
+        "signaling",
+        "signalling",
+        "expression",
+        "apoptosis",
+        "proliferation",
+        "metastasis",
+        "angiogenesis",
+        "biotechnology",
+        "molecular",
+        "biology",
+        "medicine",
+        "clinical",
+        "therapy",
+        "antimicrobial",
+        "cytotoxicity",
+      ],
+
+      // 컴퓨팅/CS/공학 잡음 제외 키워드
       excludeKeywords: [
-        "astronomy",
-        "astrophysics",
-        "exoplanet",
-        "civil engineering",
-        "bridge",
-        "concrete",
-        "stock market",
-        "accounting",
+        "neural network",
+        "deep learning",
+        "machine learning",
+        "reinforcement learning",
+        "computer vision",
+        "cloud computing",
+        "edge computing",
+        "internet of things",
+        "iot",
+        "blockchain",
+        "cryptocurrency",
+        "software engineering",
+        "compiler",
+        "database",
+        "wireless sensor",
+        "5g",
+        "6g",
+        "autonomous vehicle",
+        "radar",
+        "antenna",
+        "photovoltaic",
+        "solar cell",
+        "battery management",
       ],
     };
 
@@ -816,10 +884,10 @@
         membersHeading: "연구원",
         pubTitle: "논문 실적",
         pubSub:
-          "Sung-Gook Cho 및 연구진 명의로 색인된 문헌을 자동으로 불러오며, 명백한 타 분야 동명이인 항목을 제외합니다. 전체 목록은 PubMed에서도 바로 확인하실 수 있습니다.",
-        pubLoading: "논문 목록을 자동으로 불러오는 중입니다...",
-        pubEmpty: "조회된 논문이 없습니다. 우측 PubMed 버튼에서도 전체 문헌을 확인하실 수 있습니다.",
-        pubCount: (n) => `총 ${n}편의 논문이 조회되었습니다.`,
+          "Sung-Gook Cho 및 연구진 명의로 색인된 문헌 중 생명·세포·유전학 분야 논문을 선별해 표시합니다. (PubMed에서 Sung-Gook Cho 전체 목록도 바로 확인 가능합니다.)",
+        pubLoading: "생명과학 분야 논문을 선별하여 불러오는 중입니다...",
+        pubEmpty: "조건에 맞는 논문이 없습니다. 우측 PubMed 버튼에서 Sung-Gook Cho 전체 목록을 확인하실 수 있습니다.",
+        pubCount: (n) => `총 ${n}편의 생명·세포생물학 관련 문헌이 조회되었습니다.`,
         refreshPubsBtn: "새로고침",
         joinTitle: "연구실 지원 및 문의",
         joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
@@ -899,10 +967,10 @@
         membersHeading: "Current Members",
         pubTitle: "Publications",
         pubSub:
-          "Automatically loads indexed works for Sung-Gook Cho and lab members while excluding unrelated homonym entries. You can also browse PubMed directly.",
-        pubLoading: "Loading publications...",
-        pubEmpty: "No publications returned. You can also view indexed works directly via PubMed.",
-        pubCount: (n) => `${n} publications retrieved.`,
+          "Displays life-science and cell-biology publications matched to Sung-Gook Cho and lab members while filtering out unrelated computing/CS entries.",
+        pubLoading: "Filtering and loading life-science publications...",
+        pubEmpty: "No matching publications found. You can also browse Sung-Gook Cho directly on PubMed.",
+        pubCount: (n) => `${n} life-science publications retrieved.`,
         refreshPubsBtn: "Refresh",
         joinTitle: "Join Our Lab & Contact",
         joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
@@ -1054,22 +1122,70 @@
         .join("");
     }
 
-    function isExcludedWork(work) {
-      const excludeLower = LAB_DATA.excludeKeywords.map((k) => k.toLowerCase());
+    function normalizeName(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/\./g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isRelevantLabPublication(work) {
+      const authorships = work.authorships || [];
+      const targetSet = new Set(LAB_DATA.targetAuthors.map(normalizeName));
+
+      // 1) 실제 저자 목록에 교수님 또는 연구진이 들어있는지 확인
+      const hasMatchedAuthor = authorships.some((a) => {
+        const norm = normalizeName(a.author?.display_name || "");
+        return targetSet.has(norm);
+      });
+
+      if (!hasMatchedAuthor) return false;
+
       const titleText = (work.title || "").toLowerCase();
-      const conceptsText = (work.concepts || []).map((c) => (c.display_name || "").toLowerCase()).join(" ");
-      const combined = `${titleText} ${conceptsText}`;
-      return excludeLower.some((ex) => ex && combined.includes(ex));
+      const venueText = (
+        work.primary_location?.source?.display_name ||
+        work.host_venue?.display_name ||
+        ""
+      ).toLowerCase();
+      const conceptsText = (work.concepts || [])
+        .map((c) => (c.display_name || "").toLowerCase())
+        .join(" ");
+      const affilText = authorships
+        .flatMap((a) => [
+          ...(a.raw_affiliation_strings || []),
+          ...(a.institutions || []).map((inst) => inst.display_name || ""),
+        ])
+        .join(" ")
+        .toLowerCase();
+
+      const combined = `${titleText} ${venueText} ${conceptsText} ${affilText}`;
+
+      // 2) 명백한 컴퓨팅/공학 잡음 제외
+      const hasExcluded = LAB_DATA.excludeKeywords.some(
+        (kw) => kw && combined.includes(kw.toLowerCase())
+      );
+      if (hasExcluded) return false;
+
+      // 3) 소속 기관 또는 생명/세포/유전학 키워드 포함 여부 확인
+      const hasAffiliation = LAB_DATA.affiliationKeywords.some(
+        (kw) => kw && affilText.includes(kw.toLowerCase())
+      );
+      const hasBio = LAB_DATA.bioKeywords.some(
+        (kw) => kw && `${titleText} ${venueText} ${conceptsText}`.includes(kw.toLowerCase())
+      );
+
+      return hasAffiliation || hasBio;
     }
 
     function formatAuthorsWithHighlight(authorships) {
-      const targetLower = LAB_DATA.targetAuthors.map((n) => n.toLowerCase());
+      const targetSet = new Set(LAB_DATA.targetAuthors.map(normalizeName));
       return (authorships || [])
         .map((a) => a.author?.display_name)
         .filter(Boolean)
         .map((name) => {
           const safe = escapeHtml(name);
-          return targetLower.includes(name.toLowerCase().trim())
+          return targetSet.has(normalizeName(name))
             ? `<strong>${safe}</strong>`
             : safe;
         })
@@ -1083,14 +1199,14 @@
       statusEl.textContent = t.pubLoading;
 
       try {
-        // Sung-Gook Cho 위주로 폭넓게 조회 (최대 100편까지 수집)
+        // 다른 "Cho" 저자와 섞이지 않도록 교수님/연구원 이름 위주로만 조회
         const queries = [
           `"Sung-Gook Cho"`,
           `"Seong-Kuk Cho"`,
-          `"Ashfaq Ali Khan" Cho`,
-          `"Kwon-Jung Kim" Cho`,
-          `"Kun-Hee Lee" Cho`,
-          `"Dong-Hyun Moon" Cho`,
+          `"Ashfaq Ali Khan"`,
+          `"Kwon-Jung Kim"`,
+          `"Kun-Hee Lee"`,
+          `"Dong-Hyun Moon"`,
         ];
 
         const requests = queries.map((q) =>
@@ -1106,7 +1222,7 @@
 
         for (const data of responses) {
           for (const work of data.results || []) {
-            if (work && work.id && !byId.has(work.id) && !isExcludedWork(work)) {
+            if (work && work.id && !byId.has(work.id) && isRelevantLabPublication(work)) {
               byId.set(work.id, work);
             }
           }
