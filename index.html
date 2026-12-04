@@ -458,6 +458,37 @@
       gap: 8px;
     }
 
+    .pub-preparing-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: left;
+    }
+
+    .pub-preparing-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .pub-preparing-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .pub-preparing-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
     .pub-list {
       display: grid;
       gap: 14px;
@@ -655,7 +686,7 @@
           </div>
         </div>
 
-        <div class="pub-list" id="pubList" translate="no"></div>
+        <div id="pubContent" translate="no"></div>
       </div>
     </section>
 
@@ -679,7 +710,7 @@
 
   <script>
     // =========================================================================
-    // 연구실 데이터 관리 영역 (교수님께 확인 후 아래 배열에 추가·수정하세요)
+    // 연구실 데이터 관리 영역
     // =========================================================================
     const LAB_DATA = {
       pi: {
@@ -732,31 +763,12 @@
         },
       ],
 
-      // 논문 목록 (교수님께 확인 후 아래 형식으로 블록을 복사해 추가하면 연도순 자동 정렬됩니다)
-      publications: [
-        {
-          year: 2026,
-          venue: "Signal Transduct. Target. Ther., Mar 02 2026; 11(1): 74",
-          title: "GPR54 regulates non-small cell lung cancer development via dopa decarboxylase",
-          authors: "Sung-Gook Cho (Corresponding Author) et al.",
-          doiUrl: "https://doi.org/10.1038/s41392-026-02591-x",
-        },
-        {
-          year: 2012,
-          venue: "Cancer Metastasis Rev., 2012 Dec; 31(3-4): 585-91",
-          title: "Cancer Metastasis Review (2012; 31(3-4): 585-91)",
-          authors: "Sung-Gook Cho et al.",
-          doiUrl: "https://doi.org/10.1007/s10555-012-9367-7",
-        },
-        // 새 논문 추가 예시:
-        // {
-        //   year: 2025,
-        //   venue: "Journal Name, Volume(Issue): Pages",
-        //   title: "Full Title of the Publication",
-        //   authors: "Author 1, Author 2, Sung-Gook Cho",
-        //   doiUrl: "https://doi.org/10.xxxx/xxxxx",
-        // },
-      ],
+      // true로 두면 아래 publications에 항목이 있어도 "준비중"으로 표시합니다.
+      // 논문 목록을 반영할 때 false로 바꾸세요.
+      publicationsPreparing: true,
+
+      // 추후 교수님께 확인 후 논문 항목을 추가하세요.
+      publications: [],
     };
 
     const I18N = {
@@ -818,9 +830,12 @@
         labelEmail: "이메일",
         membersHeading: "연구원",
         pubTitle: "논문 실적",
-        pubSub:
-          "주요 논문 실적과 함께 PubMed 및 Google Scholar에서 전체 색인 논문을 확인하실 수 있습니다.",
-        pubCount: (n) => `총 ${n}편의 주요 논문이 등록되어 있습니다.`,
+        pubSub: "논문 실적 목록을 정리 중입니다. PubMed 및 Google Scholar에서 관련 색인 결과를 확인하실 수 있습니다.",
+        pubStatusPreparing: "논문 실적 정리 중 (준비중)",
+        pubPrepBadge: "PREPARING",
+        pubPrepTitle: "논문 실적 준비중",
+        pubPrepDesc: "연구실 논문 실적 목록을 정리하여 업데이트할 예정입니다.",
+        pubCount: (n) => `총 ${n}편의 논문이 등록되어 있습니다.`,
         joinTitle: "연구실 지원 및 문의",
         joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
         joinCards: [
@@ -898,9 +913,12 @@
         labelEmail: "E-mail",
         membersHeading: "Current Members",
         pubTitle: "Publications",
-        pubSub:
-          "Selected laboratory publications, with direct links to full indexed records on PubMed and Google Scholar.",
-        pubCount: (n) => `${n} selected publications listed.`,
+        pubSub: "The publication list is currently being prepared. Indexed records can be viewed via PubMed and Google Scholar.",
+        pubStatusPreparing: "Publications list in preparation",
+        pubPrepBadge: "IN PREPARATION",
+        pubPrepTitle: "Publications — In Preparation",
+        pubPrepDesc: "Our publication list is being compiled and will be updated soon.",
+        pubCount: (n) => `${n} publications listed.`,
         joinTitle: "Join Our Lab & Contact",
         joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
         joinCards: [
@@ -1046,30 +1064,43 @@
       document.getElementById("pubTitle").textContent = t.pubTitle;
       document.getElementById("pubSub").textContent = t.pubSub;
 
-      const sorted = [...(LAB_DATA.publications || [])].sort(
-        (a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)
-      );
+      const list = LAB_DATA.publications || [];
+      if (LAB_DATA.publicationsPreparing || list.length === 0) {
+        document.getElementById("pubStatus").textContent = t.pubStatusPreparing;
+        document.getElementById("pubContent").innerHTML = `
+          <div class="pub-preparing-box">
+            <div class="pub-preparing-badge">${escapeHtml(t.pubPrepBadge)}</div>
+            <div class="pub-preparing-title">${escapeHtml(t.pubPrepTitle)}</div>
+            <div class="pub-preparing-desc">${escapeHtml(t.pubPrepDesc)}</div>
+          </div>
+        `;
+        return;
+      }
 
+      const sorted = [...list].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
       document.getElementById("pubStatus").textContent = t.pubCount(sorted.length);
 
-      document.getElementById("pubList").innerHTML = sorted
-        .map((w) => {
-          const year = w.year || "";
-          const venue = w.venue || "";
-
-          return `
-            <article class="pub-item">
-              <div class="pub-meta">${escapeHtml(String(year))}${venue ? " · " + escapeHtml(venue) : ""}</div>
-              <div class="pub-title">${escapeHtml(w.title || "")}</div>
-              ${w.authors ? `<div class="pub-authors">${escapeHtml(w.authors)}</div>` : ""}
-              ${
-                w.doiUrl
-                  ? `<div class="pub-links"><a class="pub-link" href="${escapeHtml(w.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI / Article ↗</a></div>`
-                  : ""
-              }
-            </article>`;
-        })
-        .join("");
+      document.getElementById("pubContent").innerHTML = `
+        <div class="pub-list">
+          ${sorted
+            .map((w) => {
+              const year = w.year || "";
+              const venue = w.venue || "";
+              return `
+                <article class="pub-item">
+                  <div class="pub-meta">${escapeHtml(String(year))}${venue ? " · " + escapeHtml(venue) : ""}</div>
+                  <div class="pub-title">${escapeHtml(w.title || "")}</div>
+                  ${w.authors ? `<div class="pub-authors">${escapeHtml(w.authors)}</div>` : ""}
+                  ${
+                    w.doiUrl
+                      ? `<div class="pub-links"><a class="pub-link" href="${escapeHtml(w.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI / Article ↗</a></div>`
+                      : ""
+                  }
+                </article>`;
+            })
+            .join("")}
+        </div>
+      `;
     }
 
     function escapeHtml(str) {
