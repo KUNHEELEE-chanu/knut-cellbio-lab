@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>세포생물학 실험실 · 조성국 교수 연구실 | Cell Biology Lab, KNUT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f2942;
+      --accent-soft: #eef2f6;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --max-w: 1120px;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans KR", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max-w), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 72px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #173b5e;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.04);
+    }
+
+    .hero-panel-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 14px;
+    }
+
+    .pillar-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .pillar-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .pillar-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .pillar-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section.block.alt {
+      background: var(--surface);
+    }
+
+    .sec-head {
+      margin-bottom: 40px;
+      max-width: 68ch;
+    }
+
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .sec-sub {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Research Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .card-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* People */
+    .pi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 36px;
+    }
+
+    .pi-top {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pi-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pi-role {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .pi-meta {
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .pi-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+    }
+
+    .pi-label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pi-val {
+      color: var(--muted);
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .member-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .member-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .member-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .member-topic {
+      font-size: 13.5px;
+      color: var(--muted);
+      min-height: 22px;
+    }
+
+    /* Publications */
+    .pub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pub-status {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .pub-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pub-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+
+    .pub-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .pub-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .pub-authors {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pub-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Join & Contact */
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    footer {
+      padding: 32px 0;
+      font-size: 13px;
+      color: var(--subtle);
+      background: var(--surface);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .join-grid {
+        grid-template-columns: 1fr;
+      }
+      .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .members-grid {
+        grid-template-columns: 1fr;
+      }
+      .pi-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-title" id="brandTitle"></span>
+        <span class="brand-sub" id="brandSub"></span>
+      </a>
+      <div class="nav-right">
+        <nav>
+          <a href="#research" id="navResearch"></a>
+          <a href="#people" id="navPeople"></a>
+          <a href="#publications" id="navPubs"></a>
+          <a href="#join" id="navJoin"></a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" id="btnKo" onclick="setLang('ko')">KO</button>
+          <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" id="heroEyebrow"></div>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="cta-row">
+            <a href="#research" class="btn btn-primary" id="ctaPrimary"></a>
+            <a href="#join" class="btn btn-secondary" id="ctaSecondary"></a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="hero-panel-label" id="panelLabel"></div>
+          <div id="pillarsContainer"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="research" class="block alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">RESEARCH</div>
+          <h2 id="resTitle"></h2>
+          <p class="sec-sub" id="resSub"></p>
+        </div>
+        <div class="grid-3" id="researchGrid"></div>
+      </div>
+    </section>
+
+    <section id="people" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">PEOPLE</div>
+          <h2 id="peopleTitle"></h2>
+          <p class="sec-sub" id="peopleSub"></p>
+        </div>
+
+        <div class="pi-box" id="piBox"></div>
+
+        <div class="sec-head" style="margin-bottom: 20px;">
+          <h3 id="membersHeading" style="font-size: 20px; color: var(--accent);"></h3>
+        </div>
+        <div class="members-grid" id="membersGrid"></div>
+      </div>
+    </section>
+
+    <section id="publications" class="block alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">PUBLICATIONS</div>
+          <h2 id="pubTitle"></h2>
+          <p class="sec-sub" id="pubSub"></p>
+        </div>
+
+        <div class="pub-toolbar">
+          <span class="pub-status" id="pubStatus"></span>
+          <button type="button" class="btn btn-secondary" id="refreshPubsBtn" onclick="loadMemberPublications()"></button>
+        </div>
+
+        <div class="pub-list" id="pubList"></div>
+      </div>
+    </section>
+
+    <section id="join" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">JOIN US &amp; CONTACT</div>
+          <h2 id="joinTitle"></h2>
+          <p class="sec-sub" id="joinSub"></p>
+        </div>
+
+        <div class="join-grid" id="joinGrid"></div>
+        <div class="contact-box" id="contactBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" id="footerText"></div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 연구실 데이터 (필요할 때 이 객체 안의 값만 수정하세요)
+    // =========================================================================
+    const LAB_DATA = {
+      pi: {
+        name: { ko: "조성국", en: "Seong-Kuk Cho, Ph.D." },
+        role: {
+          ko: "교수 · 연구책임자 | 국립한국교통대학교 생명공학전공",
+          en: "Professor · Principal Investigator | Dept. of Biotechnology, KNUT",
+        },
+        education: {
+          ko: "Ph.D. in Genetics, Texas A&M University, College Station, TX, USA",
+          en: "Ph.D. in Genetics, Texas A&M University, College Station, TX, USA",
+        },
+        interests: {
+          ko: "유전학, 세포 신호전달, GPCR / aGPCR, 종양 생물학, 기능적 세포 모델",
+          en: "Genetics, Cellular Signaling, GPCR / aGPCR, Tumor Biology, Functional Cell Models",
+        },
+        office: {
+          ko: "국립한국교통대학교 증평캠퍼스 생명관 201호",
+          en: "Life Sciences Bldg. Rm. 201, KNUT Jeungpyeong Campus",
+        },
+        labRoom: {
+          ko: "국립한국교통대학교 증평캠퍼스 생명관 224호",
+          en: "Life Sciences Bldg. Rm. 224, KNUT Jeungpyeong Campus",
+        },
+        email: "chosg@ut.ac.kr",
+      },
+
+      // 현재 연구원 (연구 분야 topic은 추후 입력할 수 있도록 비워 둠)
+      members: [
+        {
+          name: { ko: "Ashfaq Ali Khan", en: "Ashfaq Ali Khan" },
+          role: { ko: "박사과정", en: "Ph.D. Researcher" },
+          topic: { ko: "", en: "" },
+        },
+        {
+          name: { ko: "김권중", en: "Kwon-Jung Kim" },
+          role: { ko: "석사과정", en: "M.S. Researcher" },
+          topic: { ko: "", en: "" },
+        },
+        {
+          name: { ko: "이건희", en: "Geon-Hee Lee" },
+          role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+          topic: { ko: "", en: "" },
+        },
+        {
+          name: { ko: "문동현", en: "Dong-Hyun Moon" },
+          role: { ko: "학부연구원", en: "Undergraduate Researcher" },
+          topic: { ko: "", en: "" },
+        },
+      ],
+
+      // 자동 논문 검색에 사용할 연구진 이름 쿼리 (OpenAlex API)
+      authorSearchQueries: [
+        "Seong-Kuk Cho",
+        "Sung-Gook Cho",
+        "Ashfaq Ali Khan",
+        "Kwon-Jung Kim",
+        "Geon-Hee Lee",
+        "Dong-Hyun Moon",
+      ],
+    };
+
+    const I18N = {
+      ko: {
+        docTitle: "세포생물학 실험실 · 조성국 교수 연구실 | 국립한국교통대학교",
+        brandTitle: "세포생물학 실험실 · 조성국 교수 연구실",
+        brandSub: "국립한국교통대학교 생명공학전공",
+        navResearch: "연구분야",
+        navPeople: "연구진",
+        navPubs: "논문",
+        navJoin: "지원·문의",
+        heroEyebrow: "국립한국교통대학교 증평캠퍼스 · 생명공학전공",
+        heroTitle: "세포 신호전달과 종양 생물학의 분자 기전을 탐구합니다",
+        heroDesc:
+          "세포생물학 실험실은 수용체 매개 신호전달, 종양 생물학, 기능적 세포 모델을 중심으로 생명현상의 핵심 기전을 규명하고 학문적·중개적 가치를 지닌 연구를 수행합니다.",
+        ctaPrimary: "연구분야 살펴보기",
+        ctaSecondary: "연구실 지원 및 문의",
+        panelLabel: "CORE RESEARCH PILLARS",
+        pillars: [
+          {
+            title: "GPCR & Cellular Signaling",
+            desc: "세포막 수용체 및 신호전달 경로의 분자적 조절 기전 연구",
+          },
+          {
+            title: "Tumor Biology & Cell Models",
+            desc: "종양 미세환경과 세포 기능 모델 기반의 분자생물학 연구",
+          },
+          {
+            title: "Integrative Bio-Research",
+            desc: "세포 실험과 데이터 분석을 결합한 체계적 기전 규명",
+          },
+        ],
+        resTitle: "연구분야",
+        resSub: "세포 수준의 신호전달 네트워크와 질병 관련 분자 기전을 다각도로 분석합니다.",
+        researchAreas: [
+          {
+            num: "01",
+            title: "GPCR & Receptor Signaling",
+            desc: "GPCR 및 관련 수용체 군이 매개하는 세포 내 신호전달 경로와 기능적 조절 기전을 연구합니다.",
+          },
+          {
+            num: "02",
+            title: "Tumor Biology & Progression",
+            desc: "암세포의 증식, 이동, 미세환경 상호작용 및 치료 반응성과 연관된 분자적 특성을 규명합니다.",
+          },
+          {
+            num: "03",
+            title: "Functional Cellular & Molecular Assays",
+            desc: "포유류 세포 모델과 분자·유전체 분석을 활용하여 핵심 조절 인자와 기전을 검증합니다.",
+          },
+        ],
+        peopleTitle: "연구진",
+        peopleSub: "지도교수 및 현재 연구실에 소속된 연구원 구성입니다.",
+        labelEdu: "학력",
+        labelInterests: "연구 관심 분야",
+        labelOffice: "교수 연구실",
+        labelLab: "실험실",
+        labelEmail: "이메일",
+        membersHeading: "연구원",
+        pubTitle: "논문 실적 (자동 조회)",
+        pubSub:
+          "등록된 교수 및 연구원 명의로 색인된 문헌을 OpenAlex API를 통해 자동으로 불러옵니다. (동명이인 포함 가능하므로 검증 후 활용하세요.)",
+        pubLoading: "논문 목록을 자동으로 불러오는 중입니다...",
+        pubEmpty: "자동 조회된 논문이 없거나 외부 API 응답이 지연되고 있습니다.",
+        pubCount: (n) => `총 ${n}편의 관련 문헌이 조회되었습니다.`,
+        refreshPubsBtn: "새로고침",
+        joinTitle: "연구실 지원 및 문의",
+        joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
+        joinCards: [
+          {
+            title: "학부 연구원 (Undergraduate)",
+            desc: "생명공학전공 및 관련 전공 학부생을 대상으로 실험실 기초 훈련, 연구 참여 및 학술 활동 기회를 제공합니다. 관심 있는 학생은 지도교수 이메일로 문의해 주세요.",
+          },
+          {
+            title: "대학원 진학 및 연구 (Graduate)",
+            desc: "석사·박사 과정 진학 및 연구 참여를 희망하는 지원자는 간략한 자기소개와 연구 관심 분야를 기재하여 지도교수 이메일로 연락하시기 바랍니다.",
+          },
+        ],
+        contactOfficeLabel: "교수 연구실",
+        contactLabLabel: "실험실",
+        contactEmailLabel: "문의 이메일",
+        footerText:
+          "세포생물학 실험실 (조성국 교수 연구실) · 국립한국교통대학교 증평캠퍼스 생명공학전공 · 교수 연구실: 생명관 201호 · 실험실: 생명관 224호",
+      },
+      en: {
+        docTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho | KNUT",
+        brandTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho",
+        brandSub: "Department of Biotechnology, KNUT",
+        navResearch: "Research",
+        navPeople: "People",
+        navPubs: "Publications",
+        navJoin: "Join Us",
+        heroEyebrow: "Korea National University of Transportation · Jeungpyeong Campus",
+        heroTitle: "Investigating Molecular Mechanisms of Cell Signaling & Tumor Biology",
+        heroDesc:
+          "The Cell Biology Laboratory investigates receptor-mediated signaling, tumor biology, and functional cellular models to uncover fundamental biological mechanisms.",
+        ctaPrimary: "Explore Research",
+        ctaSecondary: "Join & Contact",
+        panelLabel: "CORE RESEARCH PILLARS",
+        pillars: [
+          {
+            title: "GPCR & Cellular Signaling",
+            desc: "Molecular regulation of receptor-mediated signaling pathways",
+          },
+          {
+            title: "Tumor Biology & Cell Models",
+            desc: "Cellular and molecular studies of tumor progression and phenotypes",
+          },
+          {
+            title: "Integrative Bio-Research",
+            desc: "Combining cellular assays with systematic molecular and data analysis",
+          },
+        ],
+        resTitle: "Research Areas",
+        resSub: "Exploring signaling networks, tumor biology, and functional cellular mechanisms.",
+        researchAreas: [
+          {
+            num: "01",
+            title: "GPCR & Receptor Signaling",
+            desc: "Investigating signaling cascades and functional regulation mediated by GPCRs and related receptors.",
+          },
+          {
+            num: "02",
+            title: "Tumor Biology & Progression",
+            desc: "Examining molecular mechanisms underlying cancer cell behavior, microenvironmental cues, and response.",
+          },
+          {
+            num: "03",
+            title: "Functional Cellular & Molecular Assays",
+            desc: "Characterizing key regulators using mammalian cellular models and molecular/genomic approaches.",
+          },
+        ],
+        peopleTitle: "People",
+        peopleSub: "Principal Investigator and current laboratory members.",
+        labelEdu: "Education",
+        labelInterests: "Research Interests",
+        labelOffice: "Office",
+        labelLab: "Laboratory",
+        labelEmail: "E-mail",
+        membersHeading: "Current Members",
+        pubTitle: "Publications (Auto-Synced)",
+        pubSub:
+          "Automatically fetches indexed works matching listed lab members via the OpenAlex API. Please verify entries as homonyms may appear.",
+        pubLoading: "Fetching publications automatically...",
+        pubEmpty: "No publications returned or the external API is currently unreachable.",
+        pubCount: (n) => `${n} matching records retrieved.`,
+        refreshPubsBtn: "Refresh",
+        joinTitle: "Join Our Lab & Contact",
+        joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
+        joinCards: [
+          {
+            title: "Undergraduate Researchers",
+            desc: "Opportunities for Biotechnology and related majors to gain hands-on research experience. Please reach out via email with a brief introduction.",
+          },
+          {
+            title: "Graduate Applicants",
+            desc: "Prospective graduate students are invited to contact Prof. Seong-Kuk Cho by email with their CV/background and research interests.",
+          },
+        ],
+        contactOfficeLabel: "Office",
+        contactLabLabel: "Laboratory",
+        contactEmailLabel: "E-mail",
+        footerText:
+          "Cell Biology Laboratory (Prof. Seong-Kuk Cho) · Dept. of Biotechnology, KNUT Jeungpyeong Campus · Office: Life Sciences Bldg. Rm. 201 · Lab: Life Sciences Bldg. Rm. 224",
+      },
+    };
+
+    let currentLang = "ko";
+    let cachedPubs = null;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.title = I18N[lang].docTitle;
+
+      document.getElementById("btnKo").classList.toggle("active", lang === "ko");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+
+      const t = I18N[lang];
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("navResearch").textContent = t.navResearch;
+      document.getElementById("navPeople").textContent = t.navPeople;
+      document.getElementById("navPubs").textContent = t.navPubs;
+      document.getElementById("navJoin").textContent = t.navJoin;
+
+      document.getElementById("heroEyebrow").textContent = t.heroEyebrow;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("ctaPrimary").textContent = t.ctaPrimary;
+      document.getElementById("ctaSecondary").textContent = t.ctaSecondary;
+      document.getElementById("panelLabel").textContent = t.panelLabel;
+
+      document.getElementById("pillarsContainer").innerHTML = t.pillars
+        .map(
+          (p) => `
+          <div class="pillar-item">
+            <div class="pillar-title">${escapeHtml(p.title)}</div>
+            <div class="pillar-desc">${escapeHtml(p.desc)}</div>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("resTitle").textContent = t.resTitle;
+      document.getElementById("resSub").textContent = t.resSub;
+      document.getElementById("researchGrid").innerHTML = t.researchAreas
+        .map(
+          (r) => `
+          <article class="card">
+            <div class="card-num">${escapeHtml(r.num)}</div>
+            <h3>${escapeHtml(r.title)}</h3>
+            <p>${escapeHtml(r.desc)}</p>
+          </article>`
+        )
+        .join("");
+
+      renderPeople();
+
+      document.getElementById("pubTitle").textContent = t.pubTitle;
+      document.getElementById("pubSub").textContent = t.pubSub;
+      document.getElementById("refreshPubsBtn").textContent = t.refreshPubsBtn;
+
+      document.getElementById("joinTitle").textContent = t.joinTitle;
+      document.getElementById("joinSub").textContent = t.joinSub;
+      document.getElementById("joinGrid").innerHTML = t.joinCards
+        .map(
+          (j) => `
+          <article class="card">
+            <h3>${escapeHtml(j.title)}</h3>
+            <p>${escapeHtml(j.desc)}</p>
+          </article>`
+        )
+        .join("");
+
+      document.getElementById("contactBox").innerHTML = `
+        <div><strong>${escapeHtml(t.contactOfficeLabel)}:</strong> ${escapeHtml(LAB_DATA.pi.office[lang])}</div>
+        <div><strong>${escapeHtml(t.contactLabLabel)}:</strong> ${escapeHtml(LAB_DATA.pi.labRoom[lang])}</div>
+        <div><strong>${escapeHtml(t.contactEmailLabel)}:</strong> <a href="mailto:${escapeHtml(LAB_DATA.pi.email)}" style="color: var(--teal); text-decoration: underline;">${escapeHtml(LAB_DATA.pi.email)}</a></div>
+      `;
+
+      document.getElementById("footerText").textContent = t.footerText;
+
+      if (cachedPubs) {
+        renderPublications(cachedPubs);
+      } else {
+        document.getElementById("pubStatus").textContent = t.pubLoading;
+      }
+    }
+
+    function renderPeople() {
+      const lang = currentLang;
+      const t = I18N[lang];
+      const pi = LAB_DATA.pi;
+
+      document.getElementById("peopleTitle").textContent = t.peopleTitle;
+      document.getElementById("peopleSub").textContent = t.peopleSub;
+      document.getElementById("membersHeading").textContent = t.membersHeading;
+
+      document.getElementById("piBox").innerHTML = `
+        <div class="pi-top">
+          <div class="pi-name">${escapeHtml(pi.name[lang])}</div>
+          <div class="pi-role">${escapeHtml(pi.role[lang])}</div>
+        </div>
+        <div class="pi-meta">
+          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEdu)}</span><span class="pi-val">${escapeHtml(pi.education[lang])}</span></div>
+          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelInterests)}</span><span class="pi-val">${escapeHtml(pi.interests[lang])}</span></div>
+          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelOffice)}</span><span class="pi-val">${escapeHtml(pi.office[lang])}</span></div>
+          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelLab)}</span><span class="pi-val">${escapeHtml(pi.labRoom[lang])}</span></div>
+          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEmail)}</span><span class="pi-val"><a href="mailto:${escapeHtml(pi.email)}" style="color: var(--teal); text-decoration: underline;">${escapeHtml(pi.email)}</a></span></div>
+        </div>
+      `;
+
+      document.getElementById("membersGrid").innerHTML = LAB_DATA.members
+        .map(
+          (m) => `
+          <article class="member-card">
+            <div class="member-badge">${escapeHtml(m.role[lang])}</div>
+            <div class="member-name">${escapeHtml(m.name[lang])}</div>
+            <div class="member-topic">${escapeHtml(m.topic[lang] || "")}</div>
+          </article>`
+        )
+        .join("");
+    }
+
+    async function loadMemberPublications() {
+      const t = I18N[currentLang];
+      const statusEl = document.getElementById("pubStatus");
+      const listEl = document.getElementById("pubList");
+      statusEl.textContent = t.pubLoading;
+
+      try {
+        const queries = LAB_DATA.authorSearchQueries.map((q) => encodeURIComponent(q));
+        const requests = queries.map((q) =>
+          fetch(`https://api.openalex.org/works?search=${q}&per-page=15&sort=publication_year:desc`)
+            .then((res) => (res.ok ? res.json() : { results: [] }))
+            .catch(() => ({ results: [] }))
+        );
+
+        const responses = await Promise.all(requests);
+        const byId = new Map();
+
+        for (const data of responses) {
+          for (const work of data.results || []) {
+            if (work && work.id && !byId.has(work.id)) {
+              byId.set(work.id, work);
+            }
+          }
+        }
+
+        const works = Array.from(byId.values()).sort(
+          (a, b) => (b.publication_year || 0) - (a.publication_year || 0)
+        );
+
+        cachedPubs = works;
+        renderPublications(works);
+      } catch (err) {
+        statusEl.textContent = t.pubEmpty;
+        listEl.innerHTML = "";
+      }
+    }
+
+    function renderPublications(works) {
+      const t = I18N[currentLang];
+      const statusEl = document.getElementById("pubStatus");
+      const listEl = document.getElementById("pubList");
+
+      if (!works || works.length === 0) {
+        statusEl.textContent = t.pubEmpty;
+        listEl.innerHTML = "";
+        return;
+      }
+
+      statusEl.textContent = t.pubCount(works.length);
+
+      listEl.innerHTML = works
+        .map((w) => {
+          const year = w.publication_year || "";
+          const venue =
+            w.primary_location?.source?.display_name ||
+            w.host_venue?.display_name ||
+            "";
+          const authors = (w.authorships || [])
+            .map((a) => a.author?.display_name)
+            .filter(Boolean)
+            .join(", ");
+          const link = w.doi || w.id || "";
+
+          return `
+            <article class="pub-item">
+              <div class="pub-meta">${escapeHtml(String(year))}${venue ? " · " + escapeHtml(venue) : ""}</div>
+              <div class="pub-title">${escapeHtml(w.title || "")}</div>
+              ${authors ? `<div class="pub-authors">${escapeHtml(authors)}</div>` : ""}
+              ${link ? `<a class="pub-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">DOI / OpenAlex ↗</a>` : ""}
+            </article>`;
+        })
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    setLang("ko");
+    loadMemberPublications();
+  </script>
+</body>
+</html>
