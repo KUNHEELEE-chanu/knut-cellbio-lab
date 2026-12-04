@@ -490,11 +490,6 @@
       margin-bottom: 8px;
     }
 
-    .pub-authors strong {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
     .pub-links {
       display: flex;
       flex-wrap: wrap;
@@ -657,12 +652,6 @@
               target="_blank"
               rel="noopener noreferrer"
             >Google Scholar ↗</a>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              id="refreshPubsBtn"
-              onclick="loadMemberPublications()"
-            ></button>
           </div>
         </div>
 
@@ -689,6 +678,9 @@
   </footer>
 
   <script>
+    // =========================================================================
+    // 연구실 데이터 관리 영역 (교수님께 확인 후 아래 배열에 추가·수정하세요)
+    // =========================================================================
     const LAB_DATA = {
       pi: {
         photo: "./professor.jpg",
@@ -740,23 +732,31 @@
         },
       ],
 
-      // PubMed에 아직 색인 전이거나 추가로 고정 노출할 논문
-      pinnedPublications: [
+      // 논문 목록 (교수님께 확인 후 아래 형식으로 블록을 복사해 추가하면 연도순 자동 정렬됩니다)
+      publications: [
         {
-          year: "2026",
+          year: 2026,
           venue: "Signal Transduct. Target. Ther., Mar 02 2026; 11(1): 74",
           title: "GPR54 regulates non-small cell lung cancer development via dopa decarboxylase",
           authors: "Sung-Gook Cho (Corresponding Author) et al.",
           doiUrl: "https://doi.org/10.1038/s41392-026-02591-x",
-          pubmedUrl: "",
         },
+        {
+          year: 2012,
+          venue: "Cancer Metastasis Rev., 2012 Dec; 31(3-4): 585-91",
+          title: "Cancer Metastasis Review (2012; 31(3-4): 585-91)",
+          authors: "Sung-Gook Cho et al.",
+          doiUrl: "https://doi.org/10.1007/s10555-012-9367-7",
+        },
+        // 새 논문 추가 예시:
+        // {
+        //   year: 2025,
+        //   venue: "Journal Name, Volume(Issue): Pages",
+        //   title: "Full Title of the Publication",
+        //   authors: "Author 1, Author 2, Sung-Gook Cho",
+        //   doiUrl: "https://doi.org/10.xxxx/xxxxx",
+        // },
       ],
-
-      // PubMed 검색식 ("Sung-Gook Cho"[Author])
-      pubmedQuery: '"Sung-Gook Cho"[Author]',
-
-      // 동명이인 제외용 키워드 (필요시 제목 단어 추가)
-      excludeTitleKeywords: [],
     };
 
     const I18N = {
@@ -819,12 +819,8 @@
         membersHeading: "연구원",
         pubTitle: "논문 실적",
         pubSub:
-          'PubMed("Sung-Gook Cho"[Author]) 데이터베이스와 연동되어 최신 논문이 자동으로 업데이트됩니다.',
-        pubLoading: "PubMed에서 조성국 교수님 전체 논문 목록을 불러오는 중입니다...",
-        pubEmpty:
-          "표시할 논문이 없습니다. 우측 PubMed 또는 Google Scholar 버튼에서 전체 목록을 확인하실 수 있습니다.",
-        pubCount: (n) => `총 ${n}편의 논문이 조회되었습니다.`,
-        refreshPubsBtn: "새로고침",
+          "주요 논문 실적과 함께 PubMed 및 Google Scholar에서 전체 색인 논문을 확인하실 수 있습니다.",
+        pubCount: (n) => `총 ${n}편의 주요 논문이 등록되어 있습니다.`,
         joinTitle: "연구실 지원 및 문의",
         joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
         joinCards: [
@@ -903,12 +899,8 @@
         membersHeading: "Current Members",
         pubTitle: "Publications",
         pubSub:
-          'Automatically synced with PubMed ("Sung-Gook Cho"[Author]) for up-to-date publication records.',
-        pubLoading: "Fetching publications from PubMed...",
-        pubEmpty:
-          "No publications to display. You can browse indexed works via PubMed or Google Scholar.",
-        pubCount: (n) => `${n} publications retrieved.`,
-        refreshPubsBtn: "Refresh",
+          "Selected laboratory publications, with direct links to full indexed records on PubMed and Google Scholar.",
+        pubCount: (n) => `${n} selected publications listed.`,
         joinTitle: "Join Our Lab & Contact",
         joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
         joinCards: [
@@ -931,7 +923,6 @@
     };
 
     let currentLang = "ko";
-    let cachedPubs = null;
 
     function setLang(lang) {
       currentLang = lang;
@@ -980,10 +971,7 @@
         .join("");
 
       renderPeople();
-
-      document.getElementById("pubTitle").textContent = t.pubTitle;
-      document.getElementById("pubSub").textContent = t.pubSub;
-      document.getElementById("refreshPubsBtn").textContent = t.refreshPubsBtn;
+      renderPublications();
 
       document.getElementById("joinTitle").textContent = t.joinTitle;
       document.getElementById("joinSub").textContent = t.joinSub;
@@ -1005,12 +993,6 @@
       `;
 
       document.getElementById("footerText").textContent = t.footerText;
-
-      if (cachedPubs) {
-        renderPublications(cachedPubs);
-      } else {
-        document.getElementById("pubStatus").textContent = t.pubLoading;
-      }
     }
 
     function renderPeople() {
@@ -1059,141 +1041,18 @@
         .join("");
     }
 
-    function normalizeTitleKey(title) {
-      return (title || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
-    }
-
-    function formatPubmedAuthors(authorsList) {
-      return (authorsList || [])
-        .map((a) => {
-          const name = typeof a === "string" ? a : a.name || "";
-          const safe = escapeHtml(name);
-          const lower = name.toLowerCase();
-          if (lower.includes("cho sg") || lower.includes("sung-gook cho") || lower.includes("sung gook cho") || lower.includes("khan aa")) {
-            return `<strong>${safe}</strong>`;
-          }
-          return safe;
-        })
-        .filter(Boolean)
-        .join(", ");
-    }
-
-    async function loadMemberPublications() {
+    function renderPublications() {
       const t = I18N[currentLang];
-      const statusEl = document.getElementById("pubStatus");
-      statusEl.textContent = t.pubLoading;
+      document.getElementById("pubTitle").textContent = t.pubTitle;
+      document.getElementById("pubSub").textContent = t.pubSub;
 
-      const items = [];
-      const seenKeys = new Set();
+      const sorted = [...(LAB_DATA.publications || [])].sort(
+        (a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)
+      );
 
-      // 1) 고정 대표 논문 먼저 등록
-      for (const p of LAB_DATA.pinnedPublications || []) {
-        const key = normalizeTitleKey(p.title);
-        if (key && !seenKeys.has(key)) {
-          seenKeys.add(key);
-          items.push({
-            year: p.year || "",
-            venue: p.venue || "",
-            title: p.title || "",
-            authorsHtml: escapeHtml(p.authors || ""),
-            doiUrl: p.doiUrl || "",
-            pubmedUrl: p.pubmedUrl || "",
-          });
-        }
-      }
+      document.getElementById("pubStatus").textContent = t.pubCount(sorted.length);
 
-      // 2) PubMed 공식 E-utilities API로 Sung-Gook Cho[Author] 전체 논문 조회
-      try {
-        const searchUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=${encodeURIComponent(
-          LAB_DATA.pubmedQuery
-        )}&retmode=json&retmax=200&sort=pub+date`;
-
-        const searchRes = await fetch(searchUrl);
-        if (searchRes.ok) {
-          const searchJson = await searchRes.json();
-          const pmids = searchJson?.esearchresult?.idlist || [];
-
-          if (pmids.length > 0) {
-            const summaryUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${pmids.join(
-              ","
-            )}&retmode=json`;
-
-            const summaryRes = await fetch(summaryUrl);
-            if (summaryRes.ok) {
-              const summaryJson = await summaryRes.json();
-              const resultObj = summaryJson?.result || {};
-
-              for (const pmid of pmids) {
-                const doc = resultObj[pmid];
-                if (!doc || !doc.title) continue;
-
-                const cleanTitle = doc.title.replace(/\.$/, "").trim();
-                const titleLower = cleanTitle.toLowerCase();
-                if (
-                  (LAB_DATA.excludeTitleKeywords || []).some(
-                    (kw) => kw && titleLower.includes(kw.toLowerCase())
-                  )
-                ) {
-                  continue;
-                }
-
-                const key = normalizeTitleKey(cleanTitle);
-                if (seenKeys.has(key)) continue;
-                seenKeys.add(key);
-
-                const pubDate = doc.pubdate || "";
-                const yearMatch = pubDate.match(/\b(19|20)\d{2}\b/);
-                const year = yearMatch ? yearMatch[0] : "";
-
-                const source = doc.source || "";
-                const volIssue = [
-                  doc.volume ? `${doc.volume}` : "",
-                  doc.issue ? `(${doc.issue})` : "",
-                  doc.pages ? `: ${doc.pages}` : "",
-                ].join("");
-                const venue = [source, pubDate, volIssue].filter(Boolean).join(" · ");
-
-                const doiObj = (doc.articleids || []).find((x) => x.idtype === "doi");
-                const doiUrl = doiObj?.value ? `https://doi.org/${doiObj.value}` : "";
-                const pubmedUrl = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
-
-                items.push({
-                  year,
-                  venue,
-                  title: cleanTitle,
-                  authorsHtml: formatPubmedAuthors(doc.authors),
-                  doiUrl,
-                  pubmedUrl,
-                });
-              }
-            }
-          }
-        }
-      } catch (_) {
-        // 네트워크 오류 시 고정 논문만 유지
-      }
-
-      items.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
-      cachedPubs = items;
-      renderPublications(items);
-    }
-
-    function renderPublications(works) {
-      const t = I18N[currentLang];
-      const statusEl = document.getElementById("pubStatus");
-      const listEl = document.getElementById("pubList");
-
-      if (!works || works.length === 0) {
-        statusEl.textContent = t.pubEmpty;
-        listEl.innerHTML = "";
-        return;
-      }
-
-      statusEl.textContent = t.pubCount(works.length);
-
-      listEl.innerHTML = works
+      document.getElementById("pubList").innerHTML = sorted
         .map((w) => {
           const year = w.year || "";
           const venue = w.venue || "";
@@ -1202,11 +1061,12 @@
             <article class="pub-item">
               <div class="pub-meta">${escapeHtml(String(year))}${venue ? " · " + escapeHtml(venue) : ""}</div>
               <div class="pub-title">${escapeHtml(w.title || "")}</div>
-              ${w.authorsHtml ? `<div class="pub-authors">${w.authorsHtml}</div>` : ""}
-              <div class="pub-links">
-                ${w.doiUrl ? `<a class="pub-link" href="${escapeHtml(w.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI ↗</a>` : ""}
-                ${w.pubmedUrl ? `<a class="pub-link" href="${escapeHtml(w.pubmedUrl)}" target="_blank" rel="noopener noreferrer">PubMed ↗</a>` : ""}
-              </div>
+              ${w.authors ? `<div class="pub-authors">${escapeHtml(w.authors)}</div>` : ""}
+              ${
+                w.doiUrl
+                  ? `<div class="pub-links"><a class="pub-link" href="${escapeHtml(w.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI / Article ↗</a></div>`
+                  : ""
+              }
             </article>`;
         })
         .join("");
@@ -1222,7 +1082,6 @@
     }
 
     setLang("ko");
-    loadMemberPublications();
   </script>
 </body>
 </html>
