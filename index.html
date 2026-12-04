@@ -708,7 +708,6 @@
         email: "chosg@ut.ac.kr",
       },
 
-      // 현재 연구원 (영문 이름 Kun-Hee Lee 반영, 연구 분야 topic은 추후 입력할 수 있도록 공란 유지)
       members: [
         {
           name: { ko: "Ashfaq Ali Khan", en: "Ashfaq Ali Khan" },
@@ -732,10 +731,10 @@
         },
       ],
 
-      // 동명이인 방지를 위해 연구실 소속/전공/핵심유전자 키워드와 교차 검증할 저자 목록
+      // 저자명 강조 표기용 이름 목록
       targetAuthors: [
-        "Seong-Kuk Cho",
         "Sung-Gook Cho",
+        "Seong-Kuk Cho",
         "Cho SG",
         "S.-G. Cho",
         "Ashfaq Ali Khan",
@@ -744,32 +743,17 @@
         "Dong-Hyun Moon",
       ],
 
-      // 동명이인 논문 배제를 위한 소속 기관 및 핵심 연구 키워드 (소문자 기준)
-      affiliationKeywords: [
-        "korea national university of transportation",
-        "한국교통대학교",
-        "texas a&m",
-        "konkuk university",
-        "jeungpyeong",
+      // 동명이인 제외용 키워드 (제목/분야에 명백히 다른 분야 단어가 있을 때만 제외)
+      excludeKeywords: [
+        "astronomy",
+        "astrophysics",
+        "exoplanet",
+        "civil engineering",
+        "bridge",
+        "concrete",
+        "stock market",
+        "accounting",
       ],
-      domainKeywords: [
-        "gpr124",
-        "adgra2",
-        "pkd1",
-        "polycystin",
-        "gpcr",
-        "g protein-coupled",
-        "adhesion gpcr",
-        "biotechnology",
-        "genetics",
-        "cancer",
-        "tumor",
-        "cell signaling",
-        "apoptosis",
-        "angiogenesis",
-      ],
-      // 동명이인 제외용 블랙리스트 DOI/제목 키워드 (필요시 추가)
-      excludeKeywords: [],
     };
 
     const I18N = {
@@ -832,10 +816,10 @@
         membersHeading: "연구원",
         pubTitle: "논문 실적",
         pubSub:
-          "연구진 저자명과 소속 기관(국립한국교통대학교·Texas A&M 등) 및 연구 분야 키워드를 교차 검증하여 동명이인을 필터링한 문헌 목록입니다.",
-        pubLoading: "소속 및 연구 분야 기준으로 논문을 필터링하여 불러오는 중입니다...",
-        pubEmpty: "조건에 일치하는 논문이 조회되지 않았습니다. 우측 PubMed 버튼에서도 전체 문헌을 확인하실 수 있습니다.",
-        pubCount: (n) => `총 ${n}편의 검증된 관련 문헌이 조회되었습니다.`,
+          "Sung-Gook Cho 및 연구진 명의로 색인된 문헌을 자동으로 불러오며, 명백한 타 분야 동명이인 항목을 제외합니다. 전체 목록은 PubMed에서도 바로 확인하실 수 있습니다.",
+        pubLoading: "논문 목록을 자동으로 불러오는 중입니다...",
+        pubEmpty: "조회된 논문이 없습니다. 우측 PubMed 버튼에서도 전체 문헌을 확인하실 수 있습니다.",
+        pubCount: (n) => `총 ${n}편의 논문이 조회되었습니다.`,
         refreshPubsBtn: "새로고침",
         joinTitle: "연구실 지원 및 문의",
         joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
@@ -915,10 +899,10 @@
         membersHeading: "Current Members",
         pubTitle: "Publications",
         pubSub:
-          "Filtered by author name cross-referenced with institutional affiliation (KNUT, Texas A&M, etc.) and domain keywords to exclude homonyms.",
-        pubLoading: "Filtering and loading publications...",
-        pubEmpty: "No matching records found. You can also view indexed works directly via PubMed.",
-        pubCount: (n) => `${n} verified matching publications retrieved.`,
+          "Automatically loads indexed works for Sung-Gook Cho and lab members while excluding unrelated homonym entries. You can also browse PubMed directly.",
+        pubLoading: "Loading publications...",
+        pubEmpty: "No publications returned. You can also view indexed works directly via PubMed.",
+        pubCount: (n) => `${n} publications retrieved.`,
         refreshPubsBtn: "Refresh",
         joinTitle: "Join Our Lab & Contact",
         joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
@@ -1070,52 +1054,12 @@
         .join("");
     }
 
-    // 동명이인 차단 검증 함수
-    function isVerifiedLabWork(work) {
-      const authorships = work.authorships || [];
-      if (authorships.length === 0) return false;
-
-      const targetLower = LAB_DATA.targetAuthors.map((n) => n.toLowerCase());
-      const affilLower = LAB_DATA.affiliationKeywords.map((k) => k.toLowerCase());
-      const domainLower = LAB_DATA.domainKeywords.map((k) => k.toLowerCase());
+    function isExcludedWork(work) {
       const excludeLower = LAB_DATA.excludeKeywords.map((k) => k.toLowerCase());
-
       const titleText = (work.title || "").toLowerCase();
-      if (excludeLower.some((ex) => ex && titleText.includes(ex))) {
-        return false;
-      }
-
-      // 1) 저자 목록에 연구진 이름이 정확히(또는 성+이름 일치) 포함되어 있는지 확인
-      const matchedAuthorships = authorships.filter((a) => {
-        const name = (a.author?.display_name || "").toLowerCase().trim();
-        return targetLower.includes(name);
-      });
-
-      if (matchedAuthorships.length === 0) return false;
-
-      // 2) 해당 저자(또는 논문의 소속 기관)에 한국교통대 / Texas A&M / 건국대 등이 있는지 확인
-      const allInstitutionsText = authorships
-        .flatMap((a) => [
-          ...(a.raw_affiliation_strings || []),
-          ...(a.institutions || []).map((inst) => inst.display_name || ""),
-        ])
-        .join(" ")
-        .toLowerCase();
-
-      const hasAffiliationMatch = affilLower.some((kw) => allInstitutionsText.includes(kw));
-      if (hasAffiliationMatch) return true;
-
-      // 3) 기관 정보가 누락된 옛 논문의 경우: 교수님(Cho)이 저자에 포함되고 핵심 연구 키워드가 일치할 때만 허용
-      const hasPiAuthor = matchedAuthorships.some((a) => {
-        const name = (a.author?.display_name || "").toLowerCase();
-        return name.includes("cho");
-      });
-
       const conceptsText = (work.concepts || []).map((c) => (c.display_name || "").toLowerCase()).join(" ");
-      const combinedTopic = `${titleText} ${conceptsText}`;
-      const hasDomainMatch = domainLower.some((kw) => combinedTopic.includes(kw));
-
-      return hasPiAuthor && hasDomainMatch;
+      const combined = `${titleText} ${conceptsText}`;
+      return excludeLower.some((ex) => ex && combined.includes(ex));
     }
 
     function formatAuthorsWithHighlight(authorships) {
@@ -1139,19 +1083,19 @@
       statusEl.textContent = t.pubLoading;
 
       try {
-        // 기관 필터 + 이름 기반 정밀 조회 (동명이인 원천 축소)
-        const searchQueries = [
+        // Sung-Gook Cho 위주로 폭넓게 조회 (최대 100편까지 수집)
+        const queries = [
           `"Sung-Gook Cho"`,
           `"Seong-Kuk Cho"`,
-          `"Ashfaq Ali Khan" "Korea National University of Transportation"`,
-          `"Kwon-Jung Kim" "Korea National University of Transportation"`,
-          `"Kun-Hee Lee" "Korea National University of Transportation"`,
-          `"Dong-Hyun Moon" "Korea National University of Transportation"`,
+          `"Ashfaq Ali Khan" Cho`,
+          `"Kwon-Jung Kim" Cho`,
+          `"Kun-Hee Lee" Cho`,
+          `"Dong-Hyun Moon" Cho`,
         ];
 
-        const requests = searchQueries.map((q) =>
+        const requests = queries.map((q) =>
           fetch(
-            `https://api.openalex.org/works?search=${encodeURIComponent(q)}&per-page=25&sort=publication_year:desc`
+            `https://api.openalex.org/works?search=${encodeURIComponent(q)}&per-page=100&sort=publication_year:desc`
           )
             .then((res) => (res.ok ? res.json() : { results: [] }))
             .catch(() => ({ results: [] }))
@@ -1162,7 +1106,7 @@
 
         for (const data of responses) {
           for (const work of data.results || []) {
-            if (work && work.id && !byId.has(work.id) && isVerifiedLabWork(work)) {
+            if (work && work.id && !byId.has(work.id) && !isExcludedWork(work)) {
               byId.set(work.id, work);
             }
           }
