@@ -641,10 +641,16 @@
           <div class="pub-actions">
             <a
               class="btn btn-secondary"
-              href="https://pubmed.ncbi.nlm.nih.gov/?term=sung-gook+cho"
+              href="https://pubmed.ncbi.nlm.nih.gov/?term=Sung-Gook%20Cho%5BAuthor%5D"
               target="_blank"
               rel="noopener noreferrer"
-            >PubMed (Sung-Gook Cho) ↗</a>
+            >PubMed ↗</a>
+            <a
+              class="btn btn-secondary"
+              href="https://scholar.google.co.kr/scholar?hl=en&lr=&q=%22author%3ASung-Gook+author%3ACho%22"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Google Scholar ↗</a>
             <button
               type="button"
               class="btn btn-secondary"
@@ -728,6 +734,24 @@
         },
       ],
 
+      // 기본 탑재 논문 목록 (필요할 때 이 배열에 논문을 추가·수정 가능)
+      manualPublications: [
+        {
+          year: 2026,
+          venue: "Signal Transduct. Target. Ther., Mar 02 2026, 11 (1) 74",
+          title: "GPR54 regulates non-small cell lung cancer development via dopa decarboxylase",
+          authors: "Sung-Gook Cho (Corresponding Author et al.)",
+          url: "https://doi.org/10.1038/s41392-026-02591-x",
+        },
+        {
+          year: 2012,
+          venue: "Cancer Metastasis Rev., 2012 Dec;31(3-4):585-91",
+          title: "Cancer Metastasis Review (2012;31(3-4):585-91)",
+          authors: "Sung-Gook Cho et al.",
+          url: "https://doi.org/10.1007/s10555-012-9367-7",
+        },
+      ],
+
       highlightAuthors: [
         "sung-gook cho",
         "sung gook cho",
@@ -735,12 +759,6 @@
         "seong kuk cho",
         "s g cho",
         "ashfaq ali khan",
-        "kwon-jung kim",
-        "kwon jung kim",
-        "kun-hee lee",
-        "kun hee lee",
-        "dong-hyun moon",
-        "dong hyun moon",
       ],
 
       excludeKeywords: [
@@ -753,8 +771,6 @@
         "astronomy",
         "astrophysics",
         "civil engineering",
-        "bridge",
-        "concrete",
       ],
     };
 
@@ -818,11 +834,11 @@
         membersHeading: "연구원",
         pubTitle: "논문 실적",
         pubSub:
-          "Sung-Gook Cho 기준으로 색인된 문헌을 불러옵니다. (PubMed 전체 목록도 우측 버튼에서 바로 확인하실 수 있습니다.)",
+          "주요 논문 실적과 함께 PubMed 및 Google Scholar(Sung-Gook Cho) 색인 결과를 바로 확인할 수 있습니다.",
         pubLoading: "논문 목록을 불러오는 중입니다...",
         pubEmpty:
-          "OpenAlex에서 자동 조회된 문헌이 없습니다. 우측 PubMed 버튼에서 Sung-Gook Cho 전체 목록을 확인하실 수 있습니다.",
-        pubCount: (n) => `총 ${n}편의 논문이 조회되었습니다.`,
+          "표시할 논문이 없습니다. 우측 PubMed 또는 Google Scholar 버튼에서 전체 목록을 확인하실 수 있습니다.",
+        pubCount: (n) => `총 ${n}편의 논문이 표시되었습니다.`,
         refreshPubsBtn: "새로고침",
         joinTitle: "연구실 지원 및 문의",
         joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
@@ -902,11 +918,11 @@
         membersHeading: "Current Members",
         pubTitle: "Publications",
         pubSub:
-          "Fetches indexed works for Sung-Gook Cho. You can also view the full list directly on PubMed.",
+          "Key laboratory publications along with direct links to PubMed and Google Scholar for Sung-Gook Cho.",
         pubLoading: "Loading publications...",
         pubEmpty:
-          "No works returned automatically via OpenAlex. You can also browse Sung-Gook Cho directly on PubMed.",
-        pubCount: (n) => `${n} publications retrieved.`,
+          "No publications to display. You can browse indexed works via PubMed or Google Scholar.",
+        pubCount: (n) => `${n} publications displayed.`,
         refreshPubsBtn: "Refresh",
         joinTitle: "Join Our Lab & Contact",
         joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
@@ -1067,25 +1083,7 @@
         .trim();
     }
 
-    function isPiMatchedAuthorName(rawName) {
-      const n = normalizeName(rawName);
-      if (!n) return false;
-      return (
-        n.includes("sung-gook cho") ||
-        n.includes("sung gook cho") ||
-        n.includes("seong-kuk cho") ||
-        n.includes("seong kuk cho") ||
-        n === "cho sg" ||
-        n === "sg cho" ||
-        n === "s g cho"
-      );
-    }
-
-    function isAllowedWork(work) {
-      const authorships = work.authorships || [];
-      const hasPi = authorships.some((a) => isPiMatchedAuthorName(a.author?.display_name || ""));
-      if (!hasPi) return false;
-
+    function isExcludedWork(work) {
       const titleText = (work.title || "").toLowerCase();
       const venueText = (
         work.primary_location?.source?.display_name ||
@@ -1097,7 +1095,7 @@
         .join(" ");
       const combined = `${titleText} ${venueText} ${conceptsText}`;
 
-      return !LAB_DATA.excludeKeywords.some(
+      return LAB_DATA.excludeKeywords.some(
         (kw) => kw && combined.includes(kw.toLowerCase())
       );
     }
@@ -1110,53 +1108,85 @@
         .map((name) => {
           const safe = escapeHtml(name);
           const norm = normalizeName(name);
-          const isHighlight = highlightSet.has(norm) || isPiMatchedAuthorName(name);
+          const isHighlight = highlightSet.has(norm) || norm.includes("cho");
           return isHighlight ? `<strong>${safe}</strong>` : safe;
         })
         .join(", ");
     }
 
+    function getManualItems() {
+      return (LAB_DATA.manualPublications || []).map((m, idx) => ({
+        id: `manual-${idx}`,
+        publication_year: m.year || "",
+        venue: m.venue || "",
+        title: m.title || "",
+        authorsHtml: escapeHtml(m.authors || ""),
+        link: m.url || "",
+      }));
+    }
+
     async function loadMemberPublications() {
       const t = I18N[currentLang];
       const statusEl = document.getElementById("pubStatus");
-      const listEl = document.getElementById("pubList");
       statusEl.textContent = t.pubLoading;
 
+      const manualItems = getManualItems();
+      const byKey = new Map();
+
+      for (const item of manualItems) {
+        byKey.set(item.link || item.id, item);
+      }
+
       try {
-        const queries = [
-          "Sung-Gook Cho",
-          "Seong-Kuk Cho",
+        const urls = [
+          `https://api.openalex.org/works?search=${encodeURIComponent("Sung-Gook Cho")}&per-page=25&sort=publication_year:desc`,
+          `https://api.openalex.org/works?search=${encodeURIComponent("Seong-Kuk Cho")}&per-page=25&sort=publication_year:desc`,
         ];
 
-        const requests = queries.map((q) =>
-          fetch(
-            `https://api.openalex.org/works?search=${encodeURIComponent(q)}&per-page=100&sort=publication_year:desc`
+        const responses = await Promise.all(
+          urls.map((u) =>
+            fetch(u)
+              .then((res) => (res.ok ? res.json() : { results: [] }))
+              .catch(() => ({ results: [] }))
           )
-            .then((res) => (res.ok ? res.json() : { results: [] }))
-            .catch(() => ({ results: [] }))
         );
-
-        const responses = await Promise.all(requests);
-        const byId = new Map();
 
         for (const data of responses) {
           for (const work of data.results || []) {
-            if (work && work.id && !byId.has(work.id) && isAllowedWork(work)) {
-              byId.set(work.id, work);
+            if (!work || !work.id || isExcludedWork(work)) continue;
+            const authors = work.authorships || [];
+            const matchedAuthor = authors.some((a) => {
+              const n = normalizeName(a.author?.display_name || "");
+              return n.includes("sung-gook cho") || n.includes("sung gook cho") || n.includes("seong-kuk cho") || n.includes("seong kuk cho");
+            });
+            if (!matchedAuthor) continue;
+
+            const key = work.doi || work.id;
+            if (!byKey.has(key)) {
+              byKey.set(key, {
+                id: work.id,
+                publication_year: work.publication_year || "",
+                venue:
+                  work.primary_location?.source?.display_name ||
+                  work.host_venue?.display_name ||
+                  "",
+                title: work.title || "",
+                authorsHtml: formatAuthorsWithHighlight(authors),
+                link: work.doi || work.id || "",
+              });
             }
           }
         }
-
-        const works = Array.from(byId.values()).sort(
-          (a, b) => (b.publication_year || 0) - (a.publication_year || 0)
-        );
-
-        cachedPubs = works;
-        renderPublications(works);
-      } catch (err) {
-        statusEl.textContent = t.pubEmpty;
-        listEl.innerHTML = "";
+      } catch (_) {
+        // API 실패 시에도 기본 논문 목록 유지
       }
+
+      const merged = Array.from(byKey.values()).sort(
+        (a, b) => (Number(b.publication_year) || 0) - (Number(a.publication_year) || 0)
+      );
+
+      cachedPubs = merged;
+      renderPublications(merged);
     }
 
     function renderPublications(works) {
@@ -1175,19 +1205,15 @@
       listEl.innerHTML = works
         .map((w) => {
           const year = w.publication_year || "";
-          const venue =
-            w.primary_location?.source?.display_name ||
-            w.host_venue?.display_name ||
-            "";
-          const authorsHtml = formatAuthorsWithHighlight(w.authorships);
-          const link = w.doi || w.id || "";
+          const venue = w.venue || "";
+          const link = w.link || "";
 
           return `
             <article class="pub-item">
               <div class="pub-meta">${escapeHtml(String(year))}${venue ? " · " + escapeHtml(venue) : ""}</div>
               <div class="pub-title">${escapeHtml(w.title || "")}</div>
-              ${authorsHtml ? `<div class="pub-authors">${authorsHtml}</div>` : ""}
-              ${link ? `<a class="pub-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">DOI / OpenAlex ↗</a>` : ""}
+              ${w.authorsHtml ? `<div class="pub-authors">${w.authorsHtml}</div>` : ""}
+              ${link ? `<a class="pub-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">DOI / Link ↗</a>` : ""}
             </article>`;
         })
         .join("");
