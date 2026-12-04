@@ -329,11 +329,41 @@
       border-radius: var(--radius);
       padding: 32px;
       margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .pi-photo-wrap {
+      width: 168px;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pi-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pi-photo-fallback {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
     }
 
     .pi-top {
-      padding-bottom: 18px;
-      margin-bottom: 18px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -351,13 +381,13 @@
 
     .pi-meta {
       display: grid;
-      gap: 10px;
+      gap: 9px;
       font-size: 14.5px;
     }
 
     .pi-row {
       display: grid;
-      grid-template-columns: 150px 1fr;
+      grid-template-columns: 140px 1fr;
       gap: 12px;
     }
 
@@ -422,6 +452,12 @@
       color: var(--muted);
     }
 
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .pub-list {
       display: grid;
       gap: 14px;
@@ -452,6 +488,11 @@
       font-size: 13.5px;
       color: var(--muted);
       margin-bottom: 8px;
+    }
+
+    .pub-authors strong {
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .pub-link {
@@ -491,6 +532,12 @@
       .grid-3,
       .join-grid {
         grid-template-columns: 1fr;
+      }
+      .pi-box {
+        grid-template-columns: 1fr;
+      }
+      .pi-photo-wrap {
+        width: 140px;
       }
       .members-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -591,7 +638,20 @@
 
         <div class="pub-toolbar">
           <span class="pub-status" id="pubStatus"></span>
-          <button type="button" class="btn btn-secondary" id="refreshPubsBtn" onclick="loadMemberPublications()"></button>
+          <div class="pub-actions">
+            <a
+              class="btn btn-secondary"
+              href="https://pubmed.ncbi.nlm.nih.gov/?term=sung-gook+cho"
+              target="_blank"
+              rel="noopener noreferrer"
+            >PubMed ↗</a>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="refreshPubsBtn"
+              onclick="loadMemberPublications()"
+            ></button>
+          </div>
         </div>
 
         <div class="pub-list" id="pubList"></div>
@@ -622,6 +682,7 @@
     // =========================================================================
     const LAB_DATA = {
       pi: {
+        photo: "./professor.jpg",
         name: { ko: "조성국", en: "Seong-Kuk Cho, Ph.D." },
         role: {
           ko: "교수 · 연구책임자 | 국립한국교통대학교 생명공학전공",
@@ -643,10 +704,11 @@
           ko: "국립한국교통대학교 증평캠퍼스 생명관 224호",
           en: "Life Sciences Bldg. Rm. 224, KNUT Jeungpyeong Campus",
         },
+        tel: "043-820-5254",
         email: "chosg@ut.ac.kr",
       },
 
-      // 현재 연구원 (연구 분야 topic은 추후 입력할 수 있도록 비워 둠)
+      // 현재 연구원 (영문 이름 Kun-Hee Lee 반영, 연구 분야 topic은 추후 입력할 수 있도록 공란 유지)
       members: [
         {
           name: { ko: "Ashfaq Ali Khan", en: "Ashfaq Ali Khan" },
@@ -659,7 +721,7 @@
           topic: { ko: "", en: "" },
         },
         {
-          name: { ko: "이건희", en: "Geon-Hee Lee" },
+          name: { ko: "이건희", en: "Kun-Hee Lee" },
           role: { ko: "학부연구원", en: "Undergraduate Researcher" },
           topic: { ko: "", en: "" },
         },
@@ -670,15 +732,44 @@
         },
       ],
 
-      // 자동 논문 검색에 사용할 연구진 이름 쿼리 (OpenAlex API)
-      authorSearchQueries: [
+      // 동명이인 방지를 위해 연구실 소속/전공/핵심유전자 키워드와 교차 검증할 저자 목록
+      targetAuthors: [
         "Seong-Kuk Cho",
         "Sung-Gook Cho",
+        "Cho SG",
+        "S.-G. Cho",
         "Ashfaq Ali Khan",
         "Kwon-Jung Kim",
-        "Geon-Hee Lee",
+        "Kun-Hee Lee",
         "Dong-Hyun Moon",
       ],
+
+      // 동명이인 논문 배제를 위한 소속 기관 및 핵심 연구 키워드 (소문자 기준)
+      affiliationKeywords: [
+        "korea national university of transportation",
+        "한국교통대학교",
+        "texas a&m",
+        "konkuk university",
+        "jeungpyeong",
+      ],
+      domainKeywords: [
+        "gpr124",
+        "adgra2",
+        "pkd1",
+        "polycystin",
+        "gpcr",
+        "g protein-coupled",
+        "adhesion gpcr",
+        "biotechnology",
+        "genetics",
+        "cancer",
+        "tumor",
+        "cell signaling",
+        "apoptosis",
+        "angiogenesis",
+      ],
+      // 동명이인 제외용 블랙리스트 DOI/제목 키워드 (필요시 추가)
+      excludeKeywords: [],
     };
 
     const I18N = {
@@ -736,14 +827,15 @@
         labelInterests: "연구 관심 분야",
         labelOffice: "교수 연구실",
         labelLab: "실험실",
+        labelTel: "전화번호",
         labelEmail: "이메일",
         membersHeading: "연구원",
-        pubTitle: "논문 실적 (자동 조회)",
+        pubTitle: "논문 실적",
         pubSub:
-          "등록된 교수 및 연구원 명의로 색인된 문헌을 OpenAlex API를 통해 자동으로 불러옵니다. (동명이인 포함 가능하므로 검증 후 활용하세요.)",
-        pubLoading: "논문 목록을 자동으로 불러오는 중입니다...",
-        pubEmpty: "자동 조회된 논문이 없거나 외부 API 응답이 지연되고 있습니다.",
-        pubCount: (n) => `총 ${n}편의 관련 문헌이 조회되었습니다.`,
+          "연구진 저자명과 소속 기관(국립한국교통대학교·Texas A&M 등) 및 연구 분야 키워드를 교차 검증하여 동명이인을 필터링한 문헌 목록입니다.",
+        pubLoading: "소속 및 연구 분야 기준으로 논문을 필터링하여 불러오는 중입니다...",
+        pubEmpty: "조건에 일치하는 논문이 조회되지 않았습니다. 우측 PubMed 버튼에서도 전체 문헌을 확인하실 수 있습니다.",
+        pubCount: (n) => `총 ${n}편의 검증된 관련 문헌이 조회되었습니다.`,
         refreshPubsBtn: "새로고침",
         joinTitle: "연구실 지원 및 문의",
         joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
@@ -759,9 +851,10 @@
         ],
         contactOfficeLabel: "교수 연구실",
         contactLabLabel: "실험실",
+        contactTelLabel: "전화번호",
         contactEmailLabel: "문의 이메일",
         footerText:
-          "세포생물학 실험실 (조성국 교수 연구실) · 국립한국교통대학교 증평캠퍼스 생명공학전공 · 교수 연구실: 생명관 201호 · 실험실: 생명관 224호",
+          "세포생물학 실험실 (조성국 교수 연구실) · 국립한국교통대학교 증평캠퍼스 생명공학전공 · 교수 연구실: 생명관 201호 · 실험실: 생명관 224호 · Tel: 043-820-5254",
       },
       en: {
         docTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho | KNUT",
@@ -817,14 +910,15 @@
         labelInterests: "Research Interests",
         labelOffice: "Office",
         labelLab: "Laboratory",
+        labelTel: "Tel",
         labelEmail: "E-mail",
         membersHeading: "Current Members",
-        pubTitle: "Publications (Auto-Synced)",
+        pubTitle: "Publications",
         pubSub:
-          "Automatically fetches indexed works matching listed lab members via the OpenAlex API. Please verify entries as homonyms may appear.",
-        pubLoading: "Fetching publications automatically...",
-        pubEmpty: "No publications returned or the external API is currently unreachable.",
-        pubCount: (n) => `${n} matching records retrieved.`,
+          "Filtered by author name cross-referenced with institutional affiliation (KNUT, Texas A&M, etc.) and domain keywords to exclude homonyms.",
+        pubLoading: "Filtering and loading publications...",
+        pubEmpty: "No matching records found. You can also view indexed works directly via PubMed.",
+        pubCount: (n) => `${n} verified matching publications retrieved.`,
         refreshPubsBtn: "Refresh",
         joinTitle: "Join Our Lab & Contact",
         joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
@@ -840,9 +934,10 @@
         ],
         contactOfficeLabel: "Office",
         contactLabLabel: "Laboratory",
+        contactTelLabel: "Tel",
         contactEmailLabel: "E-mail",
         footerText:
-          "Cell Biology Laboratory (Prof. Seong-Kuk Cho) · Dept. of Biotechnology, KNUT Jeungpyeong Campus · Office: Life Sciences Bldg. Rm. 201 · Lab: Life Sciences Bldg. Rm. 224",
+          "Cell Biology Laboratory (Prof. Seong-Kuk Cho) · Dept. of Biotechnology, KNUT Jeungpyeong Campus · Office: Life Sciences Bldg. Rm. 201 · Lab: Life Sciences Bldg. Rm. 224 · Tel: 043-820-5254",
       },
     };
 
@@ -916,6 +1011,7 @@
       document.getElementById("contactBox").innerHTML = `
         <div><strong>${escapeHtml(t.contactOfficeLabel)}:</strong> ${escapeHtml(LAB_DATA.pi.office[lang])}</div>
         <div><strong>${escapeHtml(t.contactLabLabel)}:</strong> ${escapeHtml(LAB_DATA.pi.labRoom[lang])}</div>
+        <div><strong>${escapeHtml(t.contactTelLabel)}:</strong> <a href="tel:${escapeHtml(LAB_DATA.pi.tel)}">${escapeHtml(LAB_DATA.pi.tel)}</a></div>
         <div><strong>${escapeHtml(t.contactEmailLabel)}:</strong> <a href="mailto:${escapeHtml(LAB_DATA.pi.email)}" style="color: var(--teal); text-decoration: underline;">${escapeHtml(LAB_DATA.pi.email)}</a></div>
       `;
 
@@ -938,16 +1034,27 @@
       document.getElementById("membersHeading").textContent = t.membersHeading;
 
       document.getElementById("piBox").innerHTML = `
-        <div class="pi-top">
-          <div class="pi-name">${escapeHtml(pi.name[lang])}</div>
-          <div class="pi-role">${escapeHtml(pi.role[lang])}</div>
+        <div class="pi-photo-wrap">
+          <img
+            src="${escapeHtml(pi.photo)}"
+            alt="${escapeHtml(pi.name[lang])}"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span class="pi-photo-fallback" style="display:none;">SKC</span>
         </div>
-        <div class="pi-meta">
-          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEdu)}</span><span class="pi-val">${escapeHtml(pi.education[lang])}</span></div>
-          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelInterests)}</span><span class="pi-val">${escapeHtml(pi.interests[lang])}</span></div>
-          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelOffice)}</span><span class="pi-val">${escapeHtml(pi.office[lang])}</span></div>
-          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelLab)}</span><span class="pi-val">${escapeHtml(pi.labRoom[lang])}</span></div>
-          <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEmail)}</span><span class="pi-val"><a href="mailto:${escapeHtml(pi.email)}" style="color: var(--teal); text-decoration: underline;">${escapeHtml(pi.email)}</a></span></div>
+        <div>
+          <div class="pi-top">
+            <div class="pi-name">${escapeHtml(pi.name[lang])}</div>
+            <div class="pi-role">${escapeHtml(pi.role[lang])}</div>
+          </div>
+          <div class="pi-meta">
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEdu)}</span><span class="pi-val">${escapeHtml(pi.education[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelInterests)}</span><span class="pi-val">${escapeHtml(pi.interests[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelOffice)}</span><span class="pi-val">${escapeHtml(pi.office[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelLab)}</span><span class="pi-val">${escapeHtml(pi.labRoom[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelTel)}</span><span class="pi-val"><a href="tel:${escapeHtml(pi.tel)}">${escapeHtml(pi.tel)}</a></span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEmail)}</span><span class="pi-val"><a href="mailto:${escapeHtml(pi.email)}" style="color: var(--teal); text-decoration: underline;">${escapeHtml(pi.email)}</a></span></div>
+          </div>
         </div>
       `;
 
@@ -963,6 +1070,68 @@
         .join("");
     }
 
+    // 동명이인 차단 검증 함수
+    function isVerifiedLabWork(work) {
+      const authorships = work.authorships || [];
+      if (authorships.length === 0) return false;
+
+      const targetLower = LAB_DATA.targetAuthors.map((n) => n.toLowerCase());
+      const affilLower = LAB_DATA.affiliationKeywords.map((k) => k.toLowerCase());
+      const domainLower = LAB_DATA.domainKeywords.map((k) => k.toLowerCase());
+      const excludeLower = LAB_DATA.excludeKeywords.map((k) => k.toLowerCase());
+
+      const titleText = (work.title || "").toLowerCase();
+      if (excludeLower.some((ex) => ex && titleText.includes(ex))) {
+        return false;
+      }
+
+      // 1) 저자 목록에 연구진 이름이 정확히(또는 성+이름 일치) 포함되어 있는지 확인
+      const matchedAuthorships = authorships.filter((a) => {
+        const name = (a.author?.display_name || "").toLowerCase().trim();
+        return targetLower.includes(name);
+      });
+
+      if (matchedAuthorships.length === 0) return false;
+
+      // 2) 해당 저자(또는 논문의 소속 기관)에 한국교통대 / Texas A&M / 건국대 등이 있는지 확인
+      const allInstitutionsText = authorships
+        .flatMap((a) => [
+          ...(a.raw_affiliation_strings || []),
+          ...(a.institutions || []).map((inst) => inst.display_name || ""),
+        ])
+        .join(" ")
+        .toLowerCase();
+
+      const hasAffiliationMatch = affilLower.some((kw) => allInstitutionsText.includes(kw));
+      if (hasAffiliationMatch) return true;
+
+      // 3) 기관 정보가 누락된 옛 논문의 경우: 교수님(Cho)이 저자에 포함되고 핵심 연구 키워드가 일치할 때만 허용
+      const hasPiAuthor = matchedAuthorships.some((a) => {
+        const name = (a.author?.display_name || "").toLowerCase();
+        return name.includes("cho");
+      });
+
+      const conceptsText = (work.concepts || []).map((c) => (c.display_name || "").toLowerCase()).join(" ");
+      const combinedTopic = `${titleText} ${conceptsText}`;
+      const hasDomainMatch = domainLower.some((kw) => combinedTopic.includes(kw));
+
+      return hasPiAuthor && hasDomainMatch;
+    }
+
+    function formatAuthorsWithHighlight(authorships) {
+      const targetLower = LAB_DATA.targetAuthors.map((n) => n.toLowerCase());
+      return (authorships || [])
+        .map((a) => a.author?.display_name)
+        .filter(Boolean)
+        .map((name) => {
+          const safe = escapeHtml(name);
+          return targetLower.includes(name.toLowerCase().trim())
+            ? `<strong>${safe}</strong>`
+            : safe;
+        })
+        .join(", ");
+    }
+
     async function loadMemberPublications() {
       const t = I18N[currentLang];
       const statusEl = document.getElementById("pubStatus");
@@ -970,9 +1139,20 @@
       statusEl.textContent = t.pubLoading;
 
       try {
-        const queries = LAB_DATA.authorSearchQueries.map((q) => encodeURIComponent(q));
-        const requests = queries.map((q) =>
-          fetch(`https://api.openalex.org/works?search=${q}&per-page=15&sort=publication_year:desc`)
+        // 기관 필터 + 이름 기반 정밀 조회 (동명이인 원천 축소)
+        const searchQueries = [
+          `"Sung-Gook Cho"`,
+          `"Seong-Kuk Cho"`,
+          `"Ashfaq Ali Khan" "Korea National University of Transportation"`,
+          `"Kwon-Jung Kim" "Korea National University of Transportation"`,
+          `"Kun-Hee Lee" "Korea National University of Transportation"`,
+          `"Dong-Hyun Moon" "Korea National University of Transportation"`,
+        ];
+
+        const requests = searchQueries.map((q) =>
+          fetch(
+            `https://api.openalex.org/works?search=${encodeURIComponent(q)}&per-page=25&sort=publication_year:desc`
+          )
             .then((res) => (res.ok ? res.json() : { results: [] }))
             .catch(() => ({ results: [] }))
         );
@@ -982,7 +1162,7 @@
 
         for (const data of responses) {
           for (const work of data.results || []) {
-            if (work && work.id && !byId.has(work.id)) {
+            if (work && work.id && !byId.has(work.id) && isVerifiedLabWork(work)) {
               byId.set(work.id, work);
             }
           }
@@ -1020,17 +1200,14 @@
             w.primary_location?.source?.display_name ||
             w.host_venue?.display_name ||
             "";
-          const authors = (w.authorships || [])
-            .map((a) => a.author?.display_name)
-            .filter(Boolean)
-            .join(", ");
+          const authorsHtml = formatAuthorsWithHighlight(w.authorships);
           const link = w.doi || w.id || "";
 
           return `
             <article class="pub-item">
               <div class="pub-meta">${escapeHtml(String(year))}${venue ? " · " + escapeHtml(venue) : ""}</div>
               <div class="pub-title">${escapeHtml(w.title || "")}</div>
-              ${authors ? `<div class="pub-authors">${escapeHtml(authors)}</div>` : ""}
+              ${authorsHtml ? `<div class="pub-authors">${authorsHtml}</div>` : ""}
               ${link ? `<a class="pub-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">DOI / OpenAlex ↗</a>` : ""}
             </article>`;
         })
