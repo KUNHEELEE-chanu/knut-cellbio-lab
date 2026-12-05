@@ -7,30 +7,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-subtle: #f6f8fb;
-      --bg-tint: #eef3f8;
+      --bg: #f5f8fb;
       --surface: #ffffff;
+      --surface-tint: #eef3f8;
+      --surface-teal: #f2f9fa;
       --ink: #0f172a;
-      --ink-secondary: #334155;
+      --ink-sub: #334155;
       --muted: #64748b;
-      --line: #e2e8f0;
-      --line-strong: #cbd5e1;
-      --navy: #0b2239;
-      --navy-hover: #143658;
-      --teal: #0d7377;
-      --teal-bg: #e6f4f4;
-      --max-w: 1160px;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --shadow-sm: 0 2px 10px rgba(11, 34, 57, 0.04);
-      --shadow-md: 0 12px 32px rgba(11, 34, 57, 0.07);
+      --line: #dce4ee;
+      --line-strong: #c3cfde;
+
+      /* Primary Academic Palette: Deep Navy + Bio Teal, with restrained Burgundy accent */
+      --navy: #0b2035;
+      --navy-deep: #071524;
+      --navy-mid: #143454;
+      --teal: #0e7490;
+      --teal-dark: #095c73;
+      --teal-soft: #e6f4f8;
+      --accent-burgundy: #7a1c2e;
+      --accent-burgundy-soft: #f8ecee;
+
+      --max-w: 1180px;
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 22px;
+      --shadow-sm: 0 4px 18px rgba(11, 32, 53, 0.05);
+      --shadow-md: 0 14px 36px rgba(11, 32, 53, 0.08);
+      --shadow-hero: 0 22px 52px rgba(5, 16, 29, 0.28);
     }
 
     * {
@@ -61,12 +69,58 @@
       margin: 0 auto;
     }
 
-    /* Top Navigation */
+    /* Top Univ Bar (subtle burgundy accent strip) */
+    .univ-bar {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 12px;
+      border-bottom: 2px solid var(--accent-burgundy);
+    }
+
+    .univ-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      gap: 16px;
+    }
+
+    .univ-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .univ-mini-logo {
+      height: 18px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 1px 4px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .univ-mini-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-burgundy);
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    /* Main Header */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -79,75 +133,80 @@
       gap: 24px;
     }
 
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
-    .logo-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--navy);
-      color: #ffffff;
-      font-family: "Inter", sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    .brand-logo-frame {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
       display: grid;
       place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
 
-    .logo-text {
-      display: flex;
-      flex-direction: column;
+    .brand-logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+      display: block;
     }
 
-    .logo-name {
-      font-size: 15.5px;
-      font-weight: 700;
+    .brand-logo-fallback {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
       color: var(--navy);
       letter-spacing: -0.015em;
       line-height: 1.25;
     }
 
-    .logo-affil {
+    .brand-sub {
       font-size: 12px;
       color: var(--muted);
       line-height: 1.3;
     }
 
-    .nav-controls {
+    .nav-right {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
-    .nav-links {
+    nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 14px;
-      font-weight: 500;
-      color: var(--ink-secondary);
+      font-weight: 600;
+      color: var(--ink-sub);
     }
 
-    .nav-links a {
-      position: relative;
-      padding: 4px 0;
-      transition: color 0.15s ease;
+    nav a:hover {
+      color: var(--teal);
     }
 
-    .nav-links a:hover {
-      color: var(--navy);
-    }
-
-    .lang-toggle {
+    .lang-switch {
       display: inline-flex;
       padding: 3px;
       border-radius: 9px;
-      background: var(--bg-subtle);
+      background: var(--surface-tint);
       border: 1px solid var(--line);
     }
 
@@ -168,31 +227,33 @@
       color: #ffffff;
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
-      padding: 88px 0 76px;
+      padding: 86px 0 78px;
+      color: #ffffff;
       background:
-        radial-gradient(circle at 88% 15%, rgba(13, 115, 119, 0.08), transparent 42%),
-        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border-bottom: 1px solid var(--line);
+        radial-gradient(circle at 84% 22%, rgba(14, 116, 144, 0.36), transparent 46%),
+        radial-gradient(circle at 12% 86%, rgba(20, 52, 84, 0.65), transparent 52%),
+        linear-gradient(135deg, #071524 0%, #0b2035 58%, #122c47 100%);
     }
 
-    .hero-layout {
+    .hero-grid {
       display: grid;
       grid-template-columns: 1.32fr 0.88fr;
-      gap: 52px;
+      gap: 48px;
       align-items: center;
     }
 
-    .hero-tag {
+    .hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--teal);
-      background: var(--teal-bg);
-      padding: 6px 13px;
+      color: #a5f3fc;
+      background: rgba(14, 116, 144, 0.24);
+      border: 1px solid rgba(165, 243, 252, 0.25);
+      padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 20px;
     }
@@ -200,24 +261,24 @@
     .hero h1 {
       font-size: clamp(32px, 4.3vw, 48px);
       line-height: 1.2;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
       font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 20px;
+      color: #ffffff;
+      margin-bottom: 18px;
     }
 
-    .hero-lead {
+    .hero-desc {
       font-size: 16.5px;
-      color: var(--ink-secondary);
+      color: rgba(241, 245, 249, 0.88);
       max-width: 58ch;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
-    .hero-actions {
+    .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 28px;
     }
 
     .btn {
@@ -226,134 +287,170 @@
       justify-content: center;
       gap: 8px;
       padding: 12px 22px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-sm);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #ffffff;
-      border: 1px solid var(--navy);
+    .btn-light {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #ffffff;
     }
 
-    .btn-primary:hover {
-      background: var(--navy-hover);
+    .btn-light:hover {
+      background: var(--surface-tint);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.15);
     }
 
     .btn-outline {
-      background: #ffffff;
+      background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--line-strong);
     }
 
     .btn-outline:hover {
-      border-color: var(--navy);
-      color: var(--navy);
+      border-color: var(--teal);
+      color: var(--teal);
     }
 
-    .hero-chips {
+    .hero-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .chip {
-      font-size: 12.5px;
+    .hero-tag {
+      font-size: 12px;
       font-weight: 500;
-      color: var(--ink-secondary);
-      background: #ffffff;
-      border: 1px solid var(--line);
+      color: rgba(241, 245, 249, 0.92);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       padding: 5px 12px;
       border-radius: 999px;
     }
 
-    .hero-card {
+    .hero-panel {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      box-shadow: var(--shadow-md);
+      color: var(--ink);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-hero);
+      border-top: 4px solid var(--teal);
     }
 
-    .hero-card-eyebrow {
-      font-family: "Inter", sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--teal);
+    .hero-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 16px;
     }
 
-    .focus-row {
-      padding: 15px 0;
+    .hero-panel-kicker {
+      font-family: "Inter", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+    }
+
+    .hero-panel-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface-tint);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .pillar {
+      padding: 14px 0;
       border-top: 1px solid var(--line);
     }
 
-    .focus-row:first-of-type {
+    .pillar:first-of-type {
       border-top: 0;
       padding-top: 0;
     }
 
-    .focus-row:last-of-type {
+    .pillar:last-of-type {
       padding-bottom: 0;
     }
 
-    .focus-title {
-      font-size: 15.5px;
+    .pillar-title {
+      font-size: 15px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .focus-desc {
+    .pillar-desc {
       font-size: 13.5px;
       color: var(--muted);
     }
 
-    /* Sections */
+    /* Alternating Sections with Soft Cool/Teal/Slate Surfaces */
     section.sec {
-      padding: 86px 0;
+      padding: 84px 0;
+    }
+
+    section.sec-base {
+      background: var(--bg);
+    }
+
+    section.sec-teal {
+      background: linear-gradient(180deg, #edf6f8 0%, #f5f9fb 100%);
+      border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
 
-    section.sec.tinted {
-      background: var(--bg-subtle);
+    section.sec-navy {
+      background: linear-gradient(180deg, #ebf1f7 0%, #f5f8fb 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
-    .sec-header {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 44px;
-      max-width: 68ch;
+    .sec-head {
+      margin-bottom: 42px;
+      max-width: 70ch;
     }
 
-    .sec-label {
+    .sec-kicker {
       font-family: "Inter", sans-serif;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-dark);
+      margin-bottom: 8px;
     }
 
-    .sec-header h2 {
-      font-size: clamp(26px, 3.2vw, 34px);
+    .sec-head h2 {
+      font-size: clamp(26px, 3.2vw, 35px);
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--navy);
+      margin-bottom: 8px;
     }
 
-    .sec-header p {
+    .sec-head p {
       font-size: 15.5px;
       color: var(--muted);
     }
 
-    /* Research Grid */
+    /* Research Cards */
     .research-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -363,7 +460,8 @@
     .research-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--r-md);
       padding: 28px;
       box-shadow: var(--shadow-sm);
       display: flex;
@@ -372,12 +470,19 @@
       gap: 18px;
     }
 
-    .research-idx {
+    .research-card:nth-child(2) {
+      border-top-color: var(--teal);
+    }
+
+    .research-card:nth-child(3) {
+      border-top-color: var(--navy-mid);
+    }
+
+    .research-num {
       font-family: "Inter", sans-serif;
       font-size: 12px;
       font-weight: 800;
-      color: var(--teal);
-      letter-spacing: 0.08em;
+      color: var(--teal-dark);
       margin-bottom: 8px;
     }
 
@@ -391,7 +496,7 @@
 
     .research-card p {
       font-size: 14.5px;
-      color: var(--ink-secondary);
+      color: var(--ink-sub);
     }
 
     .research-tags {
@@ -404,9 +509,9 @@
 
     .research-tag {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--ink-sub);
+      background: var(--surface-tint);
       padding: 4px 10px;
       border-radius: 6px;
     }
@@ -415,23 +520,24 @@
     .pi-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      margin-bottom: 40px;
+      border-left: 4px solid var(--navy);
+      border-radius: var(--r-lg);
+      padding: 34px;
+      margin-bottom: 38px;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 184px 1fr;
-      gap: 36px;
+      grid-template-columns: 180px 1fr;
+      gap: 34px;
       align-items: start;
     }
 
     .pi-portrait {
-      width: 184px;
+      width: 180px;
       aspect-ratio: 3 / 4;
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--bg-tint);
+      background: var(--surface-tint);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -457,13 +563,13 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .pi-badge {
+    .pi-role-pill {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--teal);
-      background: var(--teal-bg);
-      padding: 3px 10px;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 3px 11px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
@@ -472,7 +578,6 @@
       font-size: 25px;
       font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.02em;
     }
 
     .pi-affil {
@@ -487,24 +592,24 @@
       font-size: 14.5px;
     }
 
-    .pi-item {
+    .pi-row {
       display: grid;
-      grid-template-columns: 136px 1fr;
+      grid-template-columns: 132px 1fr;
       gap: 14px;
     }
 
-    .pi-key {
+    .pi-label {
       font-weight: 700;
       color: var(--navy);
     }
 
     .pi-val {
-      color: var(--ink-secondary);
+      color: var(--ink-sub);
     }
 
-    .sub-heading {
+    .members-title {
       font-size: 19px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--navy);
       margin-bottom: 18px;
     }
@@ -518,17 +623,17 @@
     .member-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       padding: 24px;
       box-shadow: var(--shadow-sm);
     }
 
-    .member-role {
+    .member-badge {
       display: inline-block;
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--teal);
-      background: var(--teal-bg);
+      color: var(--teal-dark);
+      background: var(--teal-soft);
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -547,8 +652,8 @@
       min-height: 22px;
     }
 
-    /* Publications Section */
-    .pub-top {
+    /* Publications */
+    .pub-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -557,37 +662,38 @@
       margin-bottom: 20px;
     }
 
-    .pub-meta-text {
+    .pub-status {
       font-size: 14px;
-      color: var(--ink-secondary);
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--ink-sub);
     }
 
-    .pub-links-bar {
+    .pub-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .prep-card {
+    .prep-box {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 36px 32px;
+      border-left: 4px solid var(--teal);
+      border-radius: var(--r-md);
+      padding: 34px 30px;
       box-shadow: var(--shadow-sm);
     }
 
-    .prep-pill {
+    .prep-badge {
       display: inline-block;
       font-family: "Inter", sans-serif;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--teal);
-      background: var(--teal-bg);
+      color: var(--teal-dark);
+      background: var(--teal-soft);
       padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .prep-title {
@@ -602,23 +708,23 @@
       color: var(--muted);
     }
 
-    .pub-stack {
+    .pub-list {
       display: grid;
       gap: 14px;
     }
 
-    .pub-row {
+    .pub-item {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       padding: 22px 26px;
       box-shadow: var(--shadow-sm);
     }
 
-    .pub-journal {
+    .pub-meta {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--teal);
+      color: var(--teal-dark);
       margin-bottom: 6px;
     }
 
@@ -631,19 +737,19 @@
 
     .pub-authors {
       font-size: 13.5px;
-      color: var(--ink-secondary);
+      color: var(--ink-sub);
       margin-bottom: 8px;
     }
 
-    .pub-doi {
+    .pub-link {
       font-size: 13px;
       font-weight: 600;
-      color: var(--navy);
+      color: var(--teal-dark);
       text-decoration: underline;
     }
 
     /* Join & Contact */
-    .join-cols {
+    .join-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
@@ -653,7 +759,7 @@
     .join-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       padding: 28px;
       box-shadow: var(--shadow-sm);
     }
@@ -667,42 +773,88 @@
 
     .join-card p {
       font-size: 14.5px;
-      color: var(--ink-secondary);
+      color: var(--ink-sub);
     }
 
-    .info-panel {
-      background: var(--bg-subtle);
+    .contact-card {
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       padding: 28px 32px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 14px 32px;
       font-size: 14.5px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .info-cell strong {
+    .contact-item strong {
       color: var(--navy);
       margin-right: 6px;
     }
 
-    .info-cell span,
-    .info-cell a {
-      color: var(--ink-secondary);
+    .contact-item span,
+    .contact-item a {
+      color: var(--ink-sub);
     }
 
     /* Footer */
     footer {
-      padding: 34px 0;
-      background: var(--bg-subtle);
-      color: var(--muted);
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.84);
+      padding: 40px 0;
+      font-size: 13.5px;
+      border-top: 2px solid var(--accent-burgundy);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-univ {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .footer-logo {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px 5px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .footer-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-burgundy);
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-detail {
+      color: rgba(226, 232, 240, 0.78);
       font-size: 13px;
     }
 
     @media (max-width: 980px) {
-      .hero-layout,
+      .hero-grid,
       .research-grid,
-      .join-cols {
+      .join-grid {
         grid-template-columns: 1fr;
       }
       .pi-card {
@@ -714,10 +866,10 @@
       .members-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .info-panel {
+      .contact-card {
         grid-template-columns: 1fr;
       }
-      .nav-links {
+      nav {
         display: none;
       }
     }
@@ -729,35 +881,64 @@
       .members-grid {
         grid-template-columns: 1fr;
       }
-      .pi-item {
+      .pi-row {
         grid-template-columns: 1fr;
         gap: 3px;
+      }
+      .univ-bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6px 0;
+        gap: 2px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="univ-bar">
+    <div class="wrap univ-bar-inner">
+      <div class="univ-identity">
+        <img
+          src="./knut-logo.png"
+          alt="KNUT"
+          class="univ-mini-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="univ-mini-tag" style="display:none;">KNUT</span>
+        <span id="topUnivText"></span>
+      </div>
+      <div id="topDeptText"></div>
+    </div>
+  </div>
+
   <header>
     <div class="wrap nav-bar">
-      <a href="#top" class="logo">
-        <div class="logo-mark">CBL</div>
-        <div class="logo-text">
-          <span class="logo-name" id="hdrTitle"></span>
-          <span class="logo-affil" id="hdrSub"></span>
+      <a href="#top" class="brand">
+        <div class="brand-logo-frame">
+          <img
+            src="./knut-logo.png"
+            alt="KNUT Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span class="brand-logo-fallback" style="display:none;">KNUT<br/>CBL</span>
+        </div>
+        <div>
+          <div class="brand-title" id="brandTitle"></div>
+          <div class="brand-sub" id="brandSub"></div>
         </div>
       </a>
 
-      <div class="nav-controls">
-        <nav class="nav-links">
-          <a href="#research" id="lnkResearch"></a>
-          <a href="#people" id="lnkPeople"></a>
-          <a href="#publications" id="lnkPubs"></a>
-          <a href="#join" id="lnkJoin"></a>
+      <div class="nav-right">
+        <nav>
+          <a href="#research" id="navResearch"></a>
+          <a href="#people" id="navPeople"></a>
+          <a href="#publications" id="navPubs"></a>
+          <a href="#join" id="navJoin"></a>
         </nav>
 
-        <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" id="langKo" onclick="setLang('ko')">KO</button>
-          <button type="button" class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+        <div class="lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" id="btnKo" onclick="setLang('ko')">KO</button>
+          <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
         </div>
       </div>
     </div>
@@ -765,62 +946,65 @@
 
   <main id="top">
     <section class="hero">
-      <div class="wrap hero-layout">
+      <div class="wrap hero-grid">
         <div>
-          <div class="hero-tag" id="heroTag"></div>
-          <h1 id="heroHeading"></h1>
-          <p class="hero-lead" id="heroLead"></p>
-          <div class="hero-actions">
-            <a href="#research" class="btn btn-primary" id="btnPrimary"></a>
-            <a href="#join" class="btn btn-outline" id="btnSecondary"></a>
+          <div class="hero-kicker" id="heroKicker"></div>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-cta">
+            <a href="#research" class="btn btn-light" id="ctaPrimary"></a>
+            <a href="#join" class="btn btn-ghost" id="ctaSecondary"></a>
           </div>
-          <div class="hero-chips" id="heroChips"></div>
+          <div class="hero-tags" id="heroTags"></div>
         </div>
 
-        <aside class="hero-card">
-          <div class="hero-card-eyebrow" id="cardEyebrow"></div>
-          <div id="heroFocusList"></div>
+        <aside class="hero-panel">
+          <div class="hero-panel-top">
+            <span class="hero-panel-kicker" id="panelKicker"></span>
+            <span class="hero-panel-pill">KNUT · BIO</span>
+          </div>
+          <div id="pillarsContainer"></div>
         </aside>
       </div>
     </section>
 
-    <section id="research" class="sec tinted">
+    <section id="research" class="sec sec-teal">
       <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-label">RESEARCH</div>
-          <h2 id="resHeading"></h2>
-          <p id="resLead"></p>
+        <div class="sec-head">
+          <div class="sec-kicker">RESEARCH</div>
+          <h2 id="resTitle"></h2>
+          <p id="resSub"></p>
         </div>
-        <div class="research-grid" id="researchCards"></div>
+        <div class="research-grid" id="researchGrid"></div>
       </div>
     </section>
 
-    <section id="people" class="sec">
+    <section id="people" class="sec sec-base">
       <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-label">PEOPLE</div>
-          <h2 id="peopleHeading"></h2>
-          <p id="peopleLead"></p>
+        <div class="sec-head">
+          <div class="sec-kicker">PEOPLE</div>
+          <h2 id="peopleTitle"></h2>
+          <p id="peopleSub"></p>
         </div>
 
-        <div class="pi-card" id="piCard"></div>
+        <div class="pi-card" id="piBox"></div>
 
-        <h3 class="sub-heading" id="membersSubHeading"></h3>
-        <div class="members-grid" id="membersCards"></div>
+        <h3 class="members-title" id="membersHeading"></h3>
+        <div class="members-grid" id="membersGrid"></div>
       </div>
     </section>
 
-    <section id="publications" class="sec tinted">
+    <section id="publications" class="sec sec-navy">
       <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-label">PUBLICATIONS</div>
-          <h2 id="pubHeading"></h2>
-          <p id="pubLead"></p>
+        <div class="sec-head">
+          <div class="sec-kicker">PUBLICATIONS</div>
+          <h2 id="pubTitle"></h2>
+          <p id="pubSub"></p>
         </div>
 
-        <div class="pub-top">
-          <span class="pub-meta-text" id="pubMetaText"></span>
-          <div class="pub-links-bar" translate="no">
+        <div class="pub-bar">
+          <span class="pub-status" id="pubStatus"></span>
+          <div class="pub-actions" translate="no">
             <a
               class="btn btn-outline"
               href="https://pubmed.ncbi.nlm.nih.gov/?term=Sung-Gook%20Cho%5BAuthor%5D"
@@ -836,26 +1020,38 @@
           </div>
         </div>
 
-        <div id="pubBody" translate="no"></div>
+        <div id="pubContent" translate="no"></div>
       </div>
     </section>
 
-    <section id="join" class="sec">
+    <section id="join" class="sec sec-base">
       <div class="wrap">
-        <div class="sec-header">
-          <div class="sec-label">JOIN US &amp; CONTACT</div>
-          <h2 id="joinHeading"></h2>
-          <p id="joinLead"></p>
+        <div class="sec-head">
+          <div class="sec-kicker">JOIN US &amp; CONTACT</div>
+          <h2 id="joinTitle"></h2>
+          <p id="joinSub"></p>
         </div>
 
-        <div class="join-cols" id="joinCols"></div>
-        <div class="info-panel" id="infoPanel"></div>
+        <div class="join-grid" id="joinGrid"></div>
+        <div class="contact-card" id="contactBox"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap" id="ftrText"></div>
+    <div class="wrap footer-inner">
+      <div class="footer-univ">
+        <img
+          src="./knut-logo.png"
+          alt="KNUT"
+          class="footer-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        />
+        <span class="footer-tag" style="display:none;">KNUT</span>
+        <span id="footerUnivName"></span>
+      </div>
+      <div class="footer-detail" id="footerDetail"></div>
+    </div>
   </footer>
 
   <script>
@@ -863,9 +1059,10 @@
       pi: {
         photo: "./professor.jpg",
         name: { ko: "조성국", en: "Seong-Kuk Cho, Ph.D." },
+        roleBadge: { ko: "지도교수 · 연구책임자", en: "PRINCIPAL INVESTIGATOR" },
         affil: {
-          ko: "교수 · 연구책임자 | 국립한국교통대학교 생명공학전공",
-          en: "Professor · Principal Investigator | Dept. of Biotechnology, KNUT",
+          ko: "국립한국교통대학교 생명공학전공 교수",
+          en: "Professor · Department of Biotechnology, KNUT",
         },
         education: {
           ko: "Ph.D. in Genetics, Texas A&M University, College Station, TX, USA",
@@ -910,84 +1107,84 @@
         },
       ],
 
-      // 논문 실적 준비중 상태 (교수님께 확인 후 publications 채우고 false로 전환)
       publicationsPreparing: true,
       publications: [],
     };
 
-    const COPY = {
+    const I18N = {
       ko: {
-        title: "Cell Biology Lab · 조성국 교수 연구실 | 국립한국교통대학교",
-        hdrTitle: "Cell Biology Lab · 조성국 교수 연구실",
-        hdrSub: "국립한국교통대학교 증평캠퍼스 생명공학전공",
-        lnkResearch: "연구분야",
-        lnkPeople: "연구진",
-        lnkPubs: "논문",
-        lnkJoin: "지원·문의",
-        heroTag: "국립한국교통대학교 생명공학전공 · Cell Biology Lab",
-        heroHeading: "세포 신호전달과 종양 생물학의 분자 기전을 탐구합니다",
-        heroLead:
-          "세포생물학 실험실은 세포막 수용체 신호전달, 종양 생물학, 기능적 세포 모델을 바탕으로 생명현상의 핵심 조절 기전을 규명합니다.",
-        btnPrimary: "연구분야 보기",
-        btnSecondary: "지원 및 문의",
-        chips: ["Cell Signaling", "GPCR / aGPCR", "Tumor Biology", "Functional Cell Models", "Genetics"],
-        cardEyebrow: "RESEARCH HIGHLIGHTS",
-        focus: [
+        docTitle: "Cell Biology Lab · 조성국 교수 연구실 | 국립한국교통대학교",
+        topUnivText: "국립한국교통대학교 · Korea National University of Transportation",
+        topDeptText: "증평캠퍼스 · 생명공학전공",
+        brandTitle: "Cell Biology Lab · 조성국 교수 연구실",
+        brandSub: "국립한국교통대학교 생명공학전공",
+        navResearch: "연구분야",
+        navPeople: "연구진",
+        navPubs: "논문",
+        navJoin: "지원·문의",
+        heroKicker: "국립한국교통대학교 증평캠퍼스 · 생명공학전공",
+        heroTitle: "세포 신호전달과 종양 생물학의 분자 기전을 탐구합니다",
+        heroDesc:
+          "세포생물학 실험실은 수용체 매개 신호전달, 종양 생물학, 기능적 세포 모델을 중심으로 생명현상의 핵심 기전을 규명하고 학문적·중개적 가치를 지닌 연구를 수행합니다.",
+        ctaPrimary: "연구분야 살펴보기",
+        ctaSecondary: "연구실 지원 및 문의",
+        heroTags: ["GPCR / aGPCR", "Cell Signaling", "Tumor Biology", "Functional Cell Models", "Genetics"],
+        panelKicker: "CORE RESEARCH PILLARS",
+        pillars: [
           {
-            title: "Receptor & GPCR Signaling",
-            desc: "세포막 수용체 및 신호전달 경로의 분자적 활성과 조절 기전 규명",
+            title: "GPCR & Receptor Signaling",
+            desc: "세포막 수용체 및 신호전달 경로의 분자적 조절 기전 연구",
           },
           {
-            title: "Tumor Biology & Progression",
-            desc: "암세포의 증식·이동·미세환경 반응성과 연관된 세포생물학적 기전 연구",
+            title: "Tumor Biology & Cell Models",
+            desc: "종양 미세환경과 세포 기능 모델 기반의 분자생물학 연구",
           },
           {
-            title: "Functional & Molecular Validation",
-            desc: "포유류 세포 모델과 분자·유전체 분석을 통한 핵심 인자 검증",
+            title: "Integrative Bio-Research",
+            desc: "세포 실험과 데이터 분석을 결합한 체계적 기전 규명",
           },
         ],
-        resHeading: "연구분야",
-        resLead: "세포 수준의 신호전달 네트워크와 질병 관련 분자 기전을 다각도로 연구합니다.",
-        researchCards: [
+        resTitle: "연구분야",
+        resSub: "세포 수준의 신호전달 네트워크와 질병 관련 분자 기전을 다각도로 분석합니다.",
+        researchAreas: [
           {
-            idx: "01",
+            num: "01",
             title: "GPCR & Receptor Signaling",
-            desc: "GPCR 및 관련 수용체 군을 중심으로 세포 내 신호전달 연쇄 반응과 기능적 조절 기전을 분석합니다.",
+            desc: "GPCR 및 관련 수용체 군이 매개하는 세포 내 신호전달 경로와 기능적 조절 기전을 연구합니다.",
             tags: ["GPCR", "aGPCR", "Signal Transduction"],
           },
           {
-            idx: "02",
+            num: "02",
             title: "Tumor Biology & Progression",
-            desc: "종양 형성과 진행 과정에서의 세포 신호 변화, 미세환경 상호작용 및 치료 반응성 기전을 탐구합니다.",
+            desc: "암세포의 증식, 이동, 미세환경 상호작용 및 치료 반응성과 연관된 분자적 특성을 규명합니다.",
             tags: ["Tumor Biology", "Cell Motility", "Microenvironment"],
           },
           {
-            idx: "03",
+            num: "03",
             title: "Functional Cellular & Molecular Assays",
-            desc: "포유류 세포주 기반 기능 분석과 분자·유전체 데이터를 결합하여 표적 인자의 역할을 규명합니다.",
+            desc: "포유류 세포 모델과 분자·유전체 분석을 활용하여 핵심 조절 인자와 기전을 검증합니다.",
             tags: ["Mammalian Cells", "Molecular Assays", "Genetics"],
           },
         ],
-        peopleHeading: "연구진",
-        peopleLead: "연구책임자 및 현재 연구실에 소속된 연구원 구성입니다.",
-        piBadge: "PRINCIPAL INVESTIGATOR",
-        lblEdu: "학력",
-        lblInterests: "연구 관심 분야",
-        lblOffice: "교수 연구실",
-        lblLab: "실험실",
-        lblTel: "전화번호",
-        lblEmail: "이메일",
-        membersSubHeading: "연구원",
-        pubHeading: "논문 실적",
-        pubLead: "논문 실적 목록을 정리 중이며, PubMed 및 Google Scholar에서 관련 색인 결과를 확인하실 수 있습니다.",
-        pubMetaPrep: "논문 실적 준비중",
-        prepBadge: "PREPARING",
-        prepTitle: "논문 실적 준비중",
-        prepDesc: "연구실 논문 실적 목록을 정리하여 업데이트할 예정입니다.",
+        peopleTitle: "연구진",
+        peopleSub: "지도교수 및 현재 연구실에 소속된 연구원 구성입니다.",
+        labelEdu: "학력",
+        labelInterests: "연구 관심 분야",
+        labelOffice: "교수 연구실",
+        labelLab: "실험실",
+        labelTel: "전화번호",
+        labelEmail: "이메일",
+        membersHeading: "연구원",
+        pubTitle: "논문 실적",
+        pubSub: "논문 실적 목록을 정리 중이며, PubMed 및 Google Scholar에서 관련 색인 결과를 확인하실 수 있습니다.",
+        pubStatusPreparing: "논문 실적 정리 중 (준비중)",
+        pubPrepBadge: "PREPARING",
+        pubPrepTitle: "논문 실적 준비중",
+        pubPrepDesc: "연구실 논문 실적 목록을 정리하여 업데이트할 예정입니다.",
         pubCount: (n) => `총 ${n}편의 논문이 등록되어 있습니다.`,
-        joinHeading: "연구실 지원 및 문의",
-        joinLead: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 환영합니다.",
-        joinCols: [
+        joinTitle: "연구실 지원 및 문의",
+        joinSub: "세포생물학 및 분자 기전 연구에 함께할 학부·대학원 연구원을 기다립니다.",
+        joinCards: [
           {
             title: "학부 연구원 (Undergraduate)",
             desc: "생명공학전공 및 관련 전공 학부생을 대상으로 실험실 기초 훈련, 연구 참여 및 학술 활동 기회를 제공합니다. 관심 있는 학생은 지도교수 이메일로 문의해 주세요.",
@@ -997,107 +1194,108 @@
             desc: "석사·박사 과정 진학 및 연구 참여를 희망하는 지원자는 간략한 자기소개와 연구 관심 분야를 기재하여 지도교수 이메일로 연락하시기 바랍니다.",
           },
         ],
-        infoOffice: "교수 연구실",
-        infoLab: "실험실",
-        infoTel: "전화번호",
-        infoEmail: "이메일",
-        ftrText:
-          "Cell Biology Lab (조성국 교수 연구실) · 국립한국교통대학교 증평캠퍼스 생명공학전공 · 교수 연구실: 생명관 201호 · 실험실: 생명관 224호 · Tel: 043-820-5254",
+        contactOfficeLabel: "교수 연구실",
+        contactLabLabel: "실험실",
+        contactTelLabel: "전화번호",
+        contactEmailLabel: "문의 이메일",
+        footerUnivName: "세포생물학 실험실 · 국립한국교통대학교 생명공학전공",
+        footerDetail: "교수 연구실: 생명관 201호 · 실험실: 생명관 224호 · Tel: 043-820-5254",
       },
       en: {
-        title: "Cell Biology Lab · Prof. Seong-Kuk Cho | KNUT",
-        hdrTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho",
-        hdrSub: "Dept. of Biotechnology, KNUT Jeungpyeong Campus",
-        lnkResearch: "Research",
-        lnkPeople: "People",
-        lnkPubs: "Publications",
-        lnkJoin: "Join Us",
-        heroTag: "Korea National University of Transportation · Cell Biology Lab",
-        heroHeading: "Investigating Molecular Mechanisms of Cell Signaling & Tumor Biology",
-        heroLead:
-          "Our laboratory studies receptor-mediated signaling, tumor biology, and functional cellular models to uncover core molecular mechanisms in health and disease.",
-        btnPrimary: "Explore Research",
-        btnSecondary: "Join & Contact",
-        chips: ["Cell Signaling", "GPCR / aGPCR", "Tumor Biology", "Functional Cell Models", "Genetics"],
-        cardEyebrow: "RESEARCH HIGHLIGHTS",
-        focus: [
+        docTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho | KNUT",
+        topUnivText: "Korea National University of Transportation (KNUT)",
+        topDeptText: "Jeungpyeong Campus · Dept. of Biotechnology",
+        brandTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho",
+        brandSub: "Department of Biotechnology, KNUT",
+        navResearch: "Research",
+        navPeople: "People",
+        navPubs: "Publications",
+        navJoin: "Join Us",
+        heroKicker: "Korea National University of Transportation · Jeungpyeong Campus",
+        heroTitle: "Investigating Molecular Mechanisms of Cell Signaling & Tumor Biology",
+        heroDesc:
+          "The Cell Biology Laboratory investigates receptor-mediated signaling, tumor biology, and functional cellular models to uncover fundamental biological mechanisms.",
+        ctaPrimary: "Explore Research",
+        ctaSecondary: "Join & Contact",
+        heroTags: ["GPCR / aGPCR", "Cell Signaling", "Tumor Biology", "Functional Cell Models", "Genetics"],
+        panelKicker: "CORE RESEARCH PILLARS",
+        pillars: [
           {
-            title: "Receptor & GPCR Signaling",
-            desc: "Molecular mechanisms and functional regulation of membrane receptors",
+            title: "GPCR & Receptor Signaling",
+            desc: "Molecular regulation of receptor-mediated signaling pathways",
           },
           {
-            title: "Tumor Biology & Progression",
-            desc: "Cellular signaling, microenvironmental cues, and tumor phenotypes",
+            title: "Tumor Biology & Cell Models",
+            desc: "Cellular and molecular studies of tumor progression and phenotypes",
           },
           {
-            title: "Functional & Molecular Validation",
-            desc: "Integrating mammalian cellular assays with molecular and genomic analysis",
+            title: "Integrative Bio-Research",
+            desc: "Combining cellular assays with systematic molecular and data analysis",
           },
         ],
-        resHeading: "Research Areas",
-        resLead: "Investigating signaling networks, tumor biology, and functional cellular mechanisms.",
-        researchCards: [
+        resTitle: "Research Areas",
+        resSub: "Exploring signaling networks, tumor biology, and functional cellular mechanisms.",
+        researchAreas: [
           {
-            idx: "01",
+            num: "01",
             title: "GPCR & Receptor Signaling",
-            desc: "Elucidating intracellular signaling cascades and functional regulation mediated by GPCRs and related receptors.",
+            desc: "Investigating signaling cascades and functional regulation mediated by GPCRs and related receptors.",
             tags: ["GPCR", "aGPCR", "Signal Transduction"],
           },
           {
-            idx: "02",
+            num: "02",
             title: "Tumor Biology & Progression",
-            desc: "Examining signaling dynamics, microenvironmental interactions, and therapeutic responses in cancer cells.",
+            desc: "Examining molecular mechanisms underlying cancer cell behavior, microenvironmental cues, and response.",
             tags: ["Tumor Biology", "Cell Motility", "Microenvironment"],
           },
           {
-            idx: "03",
+            num: "03",
             title: "Functional Cellular & Molecular Assays",
-            desc: "Validating key molecular regulators using mammalian cell models and integrative bio-analyses.",
+            desc: "Characterizing key regulators using mammalian cellular models and molecular/genomic approaches.",
             tags: ["Mammalian Cells", "Molecular Assays", "Genetics"],
           },
         ],
-        peopleHeading: "People",
-        peopleLead: "Principal Investigator and current laboratory researchers.",
-        piBadge: "PRINCIPAL INVESTIGATOR",
-        lblEdu: "Education",
-        lblInterests: "Research Interests",
-        lblOffice: "Office",
-        lblLab: "Laboratory",
-        lblTel: "Tel",
-        lblEmail: "E-mail",
-        membersSubHeading: "Members",
-        pubHeading: "Publications",
-        pubLead: "The publication list is currently being prepared. Indexed records can be viewed via PubMed and Google Scholar.",
-        pubMetaPrep: "Publications in preparation",
-        prepBadge: "PREPARING",
-        prepTitle: "Publications — In Preparation",
-        prepDesc: "Our laboratory publication list is being compiled and will be updated soon.",
+        peopleTitle: "People",
+        peopleSub: "Principal Investigator and current laboratory members.",
+        labelEdu: "Education",
+        labelInterests: "Research Interests",
+        labelOffice: "Office",
+        labelLab: "Laboratory",
+        labelTel: "Tel",
+        labelEmail: "E-mail",
+        membersHeading: "Current Members",
+        pubTitle: "Publications",
+        pubSub: "The publication list is currently being prepared. Indexed records can be viewed via PubMed and Google Scholar.",
+        pubStatusPreparing: "Publications list in preparation",
+        pubPrepBadge: "PREPARING",
+        pubPrepTitle: "Publications — In Preparation",
+        pubPrepDesc: "Our publication list is being compiled and will be updated soon.",
         pubCount: (n) => `${n} publications listed.`,
-        joinHeading: "Join Our Lab & Contact",
-        joinLead: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
-        joinCols: [
+        joinTitle: "Join Our Lab & Contact",
+        joinSub: "We welcome motivated undergraduate and graduate researchers interested in cell biology.",
+        joinCards: [
           {
             title: "Undergraduate Researchers",
-            desc: "Opportunities for Biotechnology and related majors to gain hands-on training and research experience. Please reach out via email with a brief introduction.",
+            desc: "Opportunities for Biotechnology and related majors to gain hands-on research experience. Please reach out via email with a brief introduction.",
           },
           {
             title: "Graduate Applicants",
-            desc: "Prospective graduate students are invited to contact Prof. Seong-Kuk Cho by email with their background and research interests.",
+            desc: "Prospective graduate students are invited to contact Prof. Seong-Kuk Cho by email with their CV/background and research interests.",
           },
         ],
-        infoOffice: "Office",
-        infoLab: "Laboratory",
-        infoTel: "Tel",
-        infoEmail: "E-mail",
-        ftrText:
-          "Cell Biology Lab (Prof. Seong-Kuk Cho) · Dept. of Biotechnology, KNUT Jeungpyeong Campus · Office: Life Sciences Bldg. Rm. 201 · Lab: Life Sciences Bldg. Rm. 224 · Tel: 043-820-5254",
+        contactOfficeLabel: "Office",
+        contactLabLabel: "Laboratory",
+        contactTelLabel: "Tel",
+        contactEmailLabel: "E-mail",
+        footerUnivName: "Cell Biology Lab · Dept. of Biotechnology, KNUT",
+        footerDetail: "Office: Life Sciences Bldg. Rm. 201 · Lab: Life Sciences Bldg. Rm. 224 · Tel: 043-820-5254",
       },
     };
 
-    let lang = "ko";
+    let currentLang = "ko";
 
-    function esc(v) {
-      return String(v ?? "")
+    function escapeHtml(str) {
+      return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1105,56 +1303,58 @@
         .replace(/'/g, "&#39;");
     }
 
-    function setLang(next) {
-      lang = next;
-      document.documentElement.lang = next;
-      const c = COPY[next];
-      document.title = c.title;
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = I18N[lang];
+      document.title = t.docTitle;
 
-      document.getElementById("langKo").classList.toggle("active", next === "ko");
-      document.getElementById("langEn").classList.toggle("active", next === "en");
+      document.getElementById("btnKo").classList.toggle("active", lang === "ko");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
 
-      document.getElementById("hdrTitle").textContent = c.hdrTitle;
-      document.getElementById("hdrSub").textContent = c.hdrSub;
-      document.getElementById("lnkResearch").textContent = c.lnkResearch;
-      document.getElementById("lnkPeople").textContent = c.lnkPeople;
-      document.getElementById("lnkPubs").textContent = c.lnkPubs;
-      document.getElementById("lnkJoin").textContent = c.lnkJoin;
+      document.getElementById("topUnivText").textContent = t.topUnivText;
+      document.getElementById("topDeptText").textContent = t.topDeptText;
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("navResearch").textContent = t.navResearch;
+      document.getElementById("navPeople").textContent = t.navPeople;
+      document.getElementById("navPubs").textContent = t.navPubs;
+      document.getElementById("navJoin").textContent = t.navJoin;
 
-      document.getElementById("heroTag").textContent = c.heroTag;
-      document.getElementById("heroHeading").textContent = c.heroHeading;
-      document.getElementById("heroLead").textContent = c.heroLead;
-      document.getElementById("btnPrimary").textContent = c.btnPrimary;
-      document.getElementById("btnSecondary").textContent = c.btnSecondary;
+      document.getElementById("heroKicker").textContent = t.heroKicker;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("ctaPrimary").textContent = t.ctaPrimary;
+      document.getElementById("ctaSecondary").textContent = t.ctaSecondary;
 
-      document.getElementById("heroChips").innerHTML = c.chips
-        .map((ch) => `<span class="chip">${esc(ch)}</span>`)
+      document.getElementById("heroTags").innerHTML = t.heroTags
+        .map((tg) => `<span class="hero-tag">${escapeHtml(tg)}</span>`)
         .join("");
 
-      document.getElementById("cardEyebrow").textContent = c.cardEyebrow;
-      document.getElementById("heroFocusList").innerHTML = c.focus
+      document.getElementById("panelKicker").textContent = t.panelKicker;
+      document.getElementById("pillarsContainer").innerHTML = t.pillars
         .map(
-          (f) => `
-          <div class="focus-row">
-            <div class="focus-title">${esc(f.title)}</div>
-            <div class="focus-desc">${esc(f.desc)}</div>
+          (p) => `
+          <div class="pillar">
+            <div class="pillar-title">${escapeHtml(p.title)}</div>
+            <div class="pillar-desc">${escapeHtml(p.desc)}</div>
           </div>`
         )
         .join("");
 
-      document.getElementById("resHeading").textContent = c.resHeading;
-      document.getElementById("resLead").textContent = c.resLead;
-      document.getElementById("researchCards").innerHTML = c.researchCards
+      document.getElementById("resTitle").textContent = t.resTitle;
+      document.getElementById("resSub").textContent = t.resSub;
+      document.getElementById("researchGrid").innerHTML = t.researchAreas
         .map(
-          (rc) => `
+          (r) => `
           <article class="research-card">
             <div>
-              <div class="research-idx">${esc(rc.idx)}</div>
-              <h3>${esc(rc.title)}</h3>
-              <p>${esc(rc.desc)}</p>
+              <div class="research-num">${escapeHtml(r.num)}</div>
+              <h3>${escapeHtml(r.title)}</h3>
+              <p>${escapeHtml(r.desc)}</p>
             </div>
             <div class="research-tags">
-              ${rc.tags.map((tg) => `<span class="research-tag">${esc(tg)}</span>`).join("")}
+              ${r.tags.map((tg) => `<span class="research-tag">${escapeHtml(tg)}</span>`).join("")}
             </div>
           </article>`
         )
@@ -1163,109 +1363,111 @@
       renderPeople();
       renderPublications();
 
-      document.getElementById("joinHeading").textContent = c.joinHeading;
-      document.getElementById("joinLead").textContent = c.joinLead;
-      document.getElementById("joinCols").innerHTML = c.joinCols
+      document.getElementById("joinTitle").textContent = t.joinTitle;
+      document.getElementById("joinSub").textContent = t.joinSub;
+      document.getElementById("joinGrid").innerHTML = t.joinCards
         .map(
-          (jc) => `
+          (j) => `
           <article class="join-card">
-            <h3>${esc(jc.title)}</h3>
-            <p>${esc(jc.desc)}</p>
+            <h3>${escapeHtml(j.title)}</h3>
+            <p>${escapeHtml(j.desc)}</p>
           </article>`
         )
         .join("");
 
-      document.getElementById("infoPanel").innerHTML = `
-        <div class="info-cell"><strong>${esc(c.infoOffice)}:</strong><span>${esc(LAB_DATA.pi.office[lang])}</span></div>
-        <div class="info-cell"><strong>${esc(c.infoLab)}:</strong><span>${esc(LAB_DATA.pi.labRoom[lang])}</span></div>
-        <div class="info-cell"><strong>${esc(c.infoTel)}:</strong><a href="tel:${esc(LAB_DATA.pi.tel)}">${esc(LAB_DATA.pi.tel)}</a></div>
-        <div class="info-cell"><strong>${esc(c.infoEmail)}:</strong><a href="mailto:${esc(LAB_DATA.pi.email)}" style="color: var(--teal); text-decoration: underline;">${esc(LAB_DATA.pi.email)}</a></div>
+      document.getElementById("contactBox").innerHTML = `
+        <div class="contact-item"><strong>${escapeHtml(t.contactOfficeLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.office[lang])}</span></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactLabLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.labRoom[lang])}</span></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactTelLabel)}:</strong><a href="tel:${escapeHtml(LAB_DATA.pi.tel)}">${escapeHtml(LAB_DATA.pi.tel)}</a></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactEmailLabel)}:</strong><a href="mailto:${escapeHtml(LAB_DATA.pi.email)}" style="color: var(--teal-dark); text-decoration: underline;">${escapeHtml(LAB_DATA.pi.email)}</a></div>
       `;
 
-      document.getElementById("ftrText").textContent = c.ftrText;
+      document.getElementById("footerUnivName").textContent = t.footerUnivName;
+      document.getElementById("footerDetail").textContent = t.footerDetail;
     }
 
     function renderPeople() {
-      const c = COPY[lang];
+      const lang = currentLang;
+      const t = I18N[lang];
       const pi = LAB_DATA.pi;
 
-      document.getElementById("peopleHeading").textContent = c.peopleHeading;
-      document.getElementById("peopleLead").textContent = c.peopleLead;
-      document.getElementById("membersSubHeading").textContent = c.membersSubHeading;
+      document.getElementById("peopleTitle").textContent = t.peopleTitle;
+      document.getElementById("peopleSub").textContent = t.peopleSub;
+      document.getElementById("membersHeading").textContent = t.membersHeading;
 
-      document.getElementById("piCard").innerHTML = `
+      document.getElementById("piBox").innerHTML = `
         <div class="pi-portrait">
           <img
-            src="${esc(pi.photo)}"
-            alt="${esc(pi.name[lang])}"
+            src="${escapeHtml(pi.photo)}"
+            alt="${escapeHtml(pi.name[lang])}"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
           />
           <span class="pi-portrait-fallback" style="display:none;">SKC</span>
         </div>
         <div>
           <div class="pi-head">
-            <div class="pi-badge">${esc(c.piBadge)}</div>
-            <div class="pi-name">${esc(pi.name[lang])}</div>
-            <div class="pi-affil">${esc(pi.affil[lang])}</div>
+            <div class="pi-role-pill">${escapeHtml(pi.roleBadge[lang])}</div>
+            <div class="pi-name">${escapeHtml(pi.name[lang])}</div>
+            <div class="pi-affil">${escapeHtml(pi.affil[lang])}</div>
           </div>
           <div class="pi-grid">
-            <div class="pi-item"><span class="pi-key">${esc(c.lblEdu)}</span><span class="pi-val">${esc(pi.education[lang])}</span></div>
-            <div class="pi-item"><span class="pi-key">${esc(c.lblInterests)}</span><span class="pi-val">${esc(pi.interests[lang])}</span></div>
-            <div class="pi-item"><span class="pi-key">${esc(c.lblOffice)}</span><span class="pi-val">${esc(pi.office[lang])}</span></div>
-            <div class="pi-item"><span class="pi-key">${esc(c.lblLab)}</span><span class="pi-val">${esc(pi.labRoom[lang])}</span></div>
-            <div class="pi-item"><span class="pi-key">${esc(c.lblTel)}</span><span class="pi-val"><a href="tel:${esc(pi.tel)}">${esc(pi.tel)}</a></span></div>
-            <div class="pi-item"><span class="pi-key">${esc(c.lblEmail)}</span><span class="pi-val"><a href="mailto:${esc(pi.email)}" style="color: var(--teal); text-decoration: underline;">${esc(pi.email)}</a></span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEdu)}</span><span class="pi-val">${escapeHtml(pi.education[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelInterests)}</span><span class="pi-val">${escapeHtml(pi.interests[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelOffice)}</span><span class="pi-val">${escapeHtml(pi.office[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelLab)}</span><span class="pi-val">${escapeHtml(pi.labRoom[lang])}</span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelTel)}</span><span class="pi-val"><a href="tel:${escapeHtml(pi.tel)}">${escapeHtml(pi.tel)}</a></span></div>
+            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEmail)}</span><span class="pi-val"><a href="mailto:${escapeHtml(pi.email)}" style="color: var(--teal-dark); text-decoration: underline;">${escapeHtml(pi.email)}</a></span></div>
           </div>
         </div>
       `;
 
-      document.getElementById("membersCards").innerHTML = LAB_DATA.members
+      document.getElementById("membersGrid").innerHTML = LAB_DATA.members
         .map(
           (m) => `
           <article class="member-card">
-            <div class="member-role">${esc(m.role[lang])}</div>
-            <div class="member-name">${esc(m.name[lang])}</div>
-            <div class="member-topic">${esc(m.topic[lang] || "")}</div>
+            <div class="member-badge">${escapeHtml(m.role[lang])}</div>
+            <div class="member-name">${escapeHtml(m.name[lang])}</div>
+            <div class="member-topic">${escapeHtml(m.topic[lang] || "")}</div>
           </article>`
         )
         .join("");
     }
 
     function renderPublications() {
-      const c = COPY[lang];
-      document.getElementById("pubHeading").textContent = c.pubHeading;
-      document.getElementById("pubLead").textContent = c.pubLead;
+      const t = I18N[currentLang];
+      document.getElementById("pubTitle").textContent = t.pubTitle;
+      document.getElementById("pubSub").textContent = t.pubSub;
 
       const list = LAB_DATA.publications || [];
       if (LAB_DATA.publicationsPreparing || list.length === 0) {
-        document.getElementById("pubMetaText").textContent = c.pubMetaPrep;
-        document.getElementById("pubBody").innerHTML = `
-          <div class="prep-card">
-            <div class="prep-pill">${esc(c.prepBadge)}</div>
-            <div class="prep-title">${esc(c.prepTitle)}</div>
-            <div class="prep-desc">${esc(c.prepDesc)}</div>
+        document.getElementById("pubStatus").textContent = t.pubStatusPreparing;
+        document.getElementById("pubContent").innerHTML = `
+          <div class="prep-box">
+            <div class="prep-badge">${escapeHtml(t.pubPrepBadge)}</div>
+            <div class="prep-title">${escapeHtml(t.pubPrepTitle)}</div>
+            <div class="prep-desc">${escapeHtml(t.pubPrepDesc)}</div>
           </div>
         `;
         return;
       }
 
       const sorted = [...list].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
-      document.getElementById("pubMetaText").textContent = c.pubCount(sorted.length);
+      document.getElementById("pubStatus").textContent = t.pubCount(sorted.length);
 
-      document.getElementById("pubBody").innerHTML = `
-        <div class="pub-stack">
+      document.getElementById("pubContent").innerHTML = `
+        <div class="pub-list">
           ${sorted
             .map((p) => {
-              const yr = p.year || "";
-              const jn = p.venue || "";
+              const year = p.year || "";
+              const venue = p.venue || "";
               return `
-                <article class="pub-row">
-                  <div class="pub-journal">${esc(String(yr))}${jn ? " · " + esc(jn) : ""}</div>
-                  <div class="pub-title">${esc(p.title || "")}</div>
-                  ${p.authors ? `<div class="pub-authors">${esc(p.authors)}</div>` : ""}
+                <article class="pub-item">
+                  <div class="pub-meta">${escapeHtml(String(year))}${venue ? " · " + escapeHtml(venue) : ""}</div>
+                  <div class="pub-title">${escapeHtml(p.title || "")}</div>
+                  ${p.authors ? `<div class="pub-authors">${escapeHtml(p.authors)}</div>` : ""}
                   ${
                     p.doiUrl
-                      ? `<a class="pub-doi" href="${esc(p.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI / Article ↗</a>`
+                      ? `<a class="pub-link" href="${escapeHtml(p.doiUrl)}" target="_blank" rel="noopener noreferrer">DOI / Article ↗</a>`
                       : ""
                   }
                 </article>`;
