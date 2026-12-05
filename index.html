@@ -3,42 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cell Biology Lab · 조성국 교수 연구실 | 국립한국교통대학교</title>
+  <title>Cell Biology Laboratory · 조성국 교수 연구실 | 국립한국교통대학교</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #f5f8fb;
+      --bg: #f6f8fb;
       --surface: #ffffff;
-      --surface-tint: #eef3f8;
-      --surface-teal: #f2f9fa;
-      --ink: #0f172a;
+      --surface-soft: #eef3f8;
+      --surface-teal: #eef7f9;
+      --ink: #0c192c;
       --ink-sub: #334155;
       --muted: #64748b;
-      --line: #dce4ee;
-      --line-strong: #c3cfde;
+      --line: #dde5ef;
+      --line-strong: #c5d1e0;
 
-      /* Primary Academic Palette: Deep Navy + Bio Teal, with restrained Burgundy accent */
+      /* Signature Palette: Deep Navy + Bio Teal, restrained KNUT Burgundy accent */
       --navy: #0b2035;
-      --navy-deep: #071524;
-      --navy-mid: #143454;
+      --navy-deep: #061220;
+      --navy-mid: #153759;
       --teal: #0e7490;
-      --teal-dark: #095c73;
-      --teal-soft: #e6f4f8;
-      --accent-burgundy: #7a1c2e;
-      --accent-burgundy-soft: #f8ecee;
+      --teal-dark: #09586e;
+      --teal-light: #22d3ee;
+      --teal-soft: #e6f5f8;
+      --burgundy: #7a1c2e;
+      --burgundy-soft: #f9ecee;
 
-      --max-w: 1180px;
+      --max-w: 1200px;
       --r-sm: 8px;
       --r-md: 14px;
       --r-lg: 22px;
-      --shadow-sm: 0 4px 18px rgba(11, 32, 53, 0.05);
-      --shadow-md: 0 14px 36px rgba(11, 32, 53, 0.08);
-      --shadow-hero: 0 22px 52px rgba(5, 16, 29, 0.28);
+      --shadow-xs: 0 2px 8px rgba(11, 32, 53, 0.04);
+      --shadow-sm: 0 6px 22px rgba(11, 32, 53, 0.06);
+      --shadow-md: 0 16px 40px rgba(11, 32, 53, 0.1);
+      --shadow-hero: 0 28px 64px rgba(4, 13, 24, 0.36);
     }
 
     * {
@@ -57,6 +59,7 @@
       color: var(--ink);
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -69,15 +72,28 @@
       margin: 0 auto;
     }
 
-    /* Top Univ Bar (subtle burgundy accent strip) */
-    .univ-bar {
-      background: var(--navy-deep);
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 12px;
-      border-bottom: 2px solid var(--accent-burgundy);
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .univ-bar-inner {
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top University Strip */
+    .univ-strip {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      border-bottom: 2px solid var(--burgundy);
+    }
+
+    .univ-strip-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -85,29 +101,29 @@
       gap: 16px;
     }
 
-    .univ-identity {
+    .univ-left {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-weight: 600;
     }
 
-    .univ-mini-logo {
+    .univ-strip-logo {
       height: 18px;
-      width: auto;
+      width: 18px;
       object-fit: contain;
       background: #ffffff;
-      padding: 1px 4px;
-      border-radius: 3px;
+      border-radius: 50%;
+      padding: 1px;
       display: inline-block;
     }
 
-    .univ-mini-tag {
+    .univ-strip-tag {
       display: inline-flex;
       align-items: center;
       padding: 1px 6px;
       border-radius: 4px;
-      background: var(--accent-burgundy);
+      background: var(--burgundy);
       color: #ffffff;
       font-family: "Inter", sans-serif;
       font-size: 10px;
@@ -115,13 +131,18 @@
       letter-spacing: 0.05em;
     }
 
-    /* Main Header */
+    .univ-right {
+      color: rgba(226, 232, 240, 0.8);
+      font-size: 11.5px;
+    }
+
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
 
@@ -139,24 +160,24 @@
       gap: 13px;
     }
 
-    .brand-logo-frame {
+    .brand-logo-box {
       width: 44px;
       height: 44px;
-      border-radius: 11px;
+      border-radius: 50%;
       background: #ffffff;
       border: 1px solid var(--line-strong);
       display: grid;
       place-items: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
-    .brand-logo-frame img {
+    .brand-logo-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 3px;
+      padding: 2px;
       display: block;
     }
 
@@ -186,27 +207,48 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 28px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       font-size: 14px;
       font-weight: 600;
       color: var(--ink-sub);
     }
 
+    nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.15s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--teal);
+      transition: width 0.2s ease;
+    }
+
     nav a:hover {
-      color: var(--teal);
+      color: var(--navy);
+    }
+
+    nav a:hover::after {
+      width: 100%;
     }
 
     .lang-switch {
       display: inline-flex;
       padding: 3px;
       border-radius: 9px;
-      background: var(--surface-tint);
+      background: var(--surface-soft);
       border: 1px solid var(--line);
     }
 
@@ -216,7 +258,7 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -227,20 +269,32 @@
       color: #ffffff;
     }
 
-    /* Hero */
+    /* Hero Section with Molecular SVG Art */
     .hero {
-      padding: 86px 0 78px;
+      position: relative;
+      padding: 92px 0 84px;
       color: #ffffff;
       background:
-        radial-gradient(circle at 84% 22%, rgba(14, 116, 144, 0.36), transparent 46%),
-        radial-gradient(circle at 12% 86%, rgba(20, 52, 84, 0.65), transparent 52%),
-        linear-gradient(135deg, #071524 0%, #0b2035 58%, #122c47 100%);
+        radial-gradient(circle at 82% 18%, rgba(14, 116, 144, 0.42), transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(21, 55, 89, 0.72), transparent 54%),
+        linear-gradient(135deg, #061220 0%, #0b2035 56%, #112b45 100%);
+      overflow: hidden;
+    }
+
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.24;
+      z-index: 1;
     }
 
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: 1.32fr 0.88fr;
-      gap: 48px;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 52px;
       align-items: center;
     }
 
@@ -252,15 +306,24 @@
       font-weight: 600;
       color: #a5f3fc;
       background: rgba(14, 116, 144, 0.24);
-      border: 1px solid rgba(165, 243, 252, 0.25);
+      border: 1px solid rgba(165, 243, 252, 0.28);
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 20px;
     }
 
+    .hero-en-serif {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      color: rgba(165, 243, 252, 0.86);
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+
     .hero h1 {
       font-size: clamp(32px, 4.3vw, 48px);
-      line-height: 1.2;
+      line-height: 1.18;
       letter-spacing: -0.025em;
       font-weight: 800;
       color: #ffffff;
@@ -271,14 +334,14 @@
       font-size: 16.5px;
       color: rgba(241, 245, 249, 0.88);
       max-width: 58ch;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .btn {
@@ -291,27 +354,30 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
 
     .btn-light {
       background: #ffffff;
       color: var(--navy);
       border: 1px solid #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
     }
 
     .btn-light:hover {
-      background: var(--surface-tint);
+      background: var(--surface-soft);
+      transform: translateY(-1px);
     }
 
     .btn-ghost {
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
@@ -322,7 +388,8 @@
 
     .btn-outline:hover {
       border-color: var(--teal);
-      color: var(--teal);
+      color: var(--teal-dark);
+      background: var(--teal-soft);
     }
 
     .hero-tags {
@@ -336,16 +403,16 @@
       font-weight: 500;
       color: rgba(241, 245, 249, 0.92);
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 5px 12px;
       border-radius: 999px;
     }
 
     .hero-panel {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.98);
       color: var(--ink);
       border-radius: var(--r-lg);
-      padding: 28px;
+      padding: 30px;
       box-shadow: var(--shadow-hero);
       border-top: 4px solid var(--teal);
     }
@@ -354,7 +421,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .hero-panel-kicker {
@@ -370,13 +437,13 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--navy);
-      background: var(--surface-tint);
+      background: var(--surface-soft);
       padding: 3px 10px;
       border-radius: 999px;
     }
 
     .pillar {
-      padding: 14px 0;
+      padding: 15px 0;
       border-top: 1px solid var(--line);
     }
 
@@ -390,10 +457,10 @@
     }
 
     .pillar-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .pillar-desc {
@@ -401,9 +468,9 @@
       color: var(--muted);
     }
 
-    /* Alternating Sections with Soft Cool/Teal/Slate Surfaces */
+    /* Sections */
     section.sec {
-      padding: 84px 0;
+      padding: 88px 0;
     }
 
     section.sec-base {
@@ -411,20 +478,20 @@
     }
 
     section.sec-teal {
-      background: linear-gradient(180deg, #edf6f8 0%, #f5f9fb 100%);
+      background: linear-gradient(180deg, #ecf6f8 0%, #f5f9fb 100%);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
 
     section.sec-navy {
-      background: linear-gradient(180deg, #ebf1f7 0%, #f5f8fb 100%);
+      background: linear-gradient(180deg, #eaf0f7 0%, #f5f8fb 100%);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
 
     .sec-head {
-      margin-bottom: 42px;
-      max-width: 70ch;
+      margin-bottom: 44px;
+      max-width: 72ch;
     }
 
     .sec-kicker {
@@ -438,11 +505,11 @@
     }
 
     .sec-head h2 {
-      font-size: clamp(26px, 3.2vw, 35px);
+      font-size: clamp(26px, 3.2vw, 36px);
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--navy);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .sec-head p {
@@ -455,19 +522,26 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
+      margin-bottom: 32px;
     }
 
     .research-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-top: 3px solid var(--navy);
+      border-top: 4px solid var(--navy);
       border-radius: var(--r-md);
-      padding: 28px;
+      padding: 30px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .research-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
     }
 
     .research-card:nth-child(2) {
@@ -487,7 +561,7 @@
     }
 
     .research-card h3 {
-      font-size: 18.5px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--navy);
       margin-bottom: 10px;
@@ -511,33 +585,73 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-sub);
-      background: var(--surface-tint);
+      background: var(--surface-soft);
       padding: 4px 10px;
       border-radius: 6px;
+    }
+
+    /* Experimental Approach Workflow Strip */
+    .workflow-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 26px 30px;
+      box-shadow: var(--shadow-xs);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .wf-step {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 14px;
+      border-left: 3px solid var(--teal);
+    }
+
+    .wf-label {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+    }
+
+    .wf-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .wf-desc {
+      font-size: 13.5px;
+      color: var(--muted);
     }
 
     /* People Section */
     .pi-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-left: 4px solid var(--navy);
+      border-left: 5px solid var(--navy);
       border-radius: var(--r-lg);
-      padding: 34px;
-      margin-bottom: 38px;
+      padding: 36px;
+      margin-bottom: 42px;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 34px;
+      grid-template-columns: 184px 1fr;
+      gap: 36px;
       align-items: start;
     }
 
     .pi-portrait {
-      width: 180px;
+      width: 184px;
       aspect-ratio: 3 / 4;
       border-radius: var(--r-md);
       overflow: hidden;
       border: 1px solid var(--line);
-      background: var(--surface-tint);
+      background: var(--surface-soft);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -575,7 +689,7 @@
     }
 
     .pi-name {
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 800;
       color: var(--navy);
     }
@@ -608,7 +722,7 @@
     }
 
     .members-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--navy);
       margin-bottom: 18px;
@@ -625,7 +739,34 @@
       border: 1px solid var(--line);
       border-radius: var(--r-md);
       padding: 24px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
       box-shadow: var(--shadow-sm);
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .member-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--navy);
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
     }
 
     .member-badge {
@@ -636,7 +777,6 @@
       background: var(--teal-soft);
       padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
     }
 
     .member-name {
@@ -679,7 +819,7 @@
       border: 1px solid var(--line);
       border-left: 4px solid var(--teal);
       border-radius: var(--r-md);
-      padding: 34px 30px;
+      padding: 36px 32px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -718,7 +858,7 @@
       border: 1px solid var(--line);
       border-radius: var(--r-md);
       padding: 22px 26px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .pub-meta {
@@ -761,7 +901,7 @@
       border: 1px solid var(--line);
       border-radius: var(--r-md);
       padding: 28px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .join-card h3 {
@@ -785,7 +925,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 14px 32px;
       font-size: 14.5px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .contact-item strong {
@@ -800,11 +940,11 @@
 
     /* Footer */
     footer {
-      background: var(--navy);
+      background: var(--navy-deep);
       color: rgba(255, 255, 255, 0.84);
-      padding: 40px 0;
+      padding: 42px 0;
       font-size: 13.5px;
-      border-top: 2px solid var(--accent-burgundy);
+      border-top: 2px solid var(--burgundy);
     }
 
     .footer-inner {
@@ -824,12 +964,12 @@
     }
 
     .footer-logo {
-      height: 22px;
-      width: auto;
+      height: 24px;
+      width: 24px;
       object-fit: contain;
       background: #ffffff;
-      padding: 2px 5px;
-      border-radius: 4px;
+      border-radius: 50%;
+      padding: 1px;
       display: inline-block;
     }
 
@@ -838,7 +978,7 @@
       align-items: center;
       padding: 2px 7px;
       border-radius: 4px;
-      background: var(--accent-burgundy);
+      background: var(--burgundy);
       color: #ffffff;
       font-family: "Inter", sans-serif;
       font-size: 10.5px;
@@ -854,6 +994,7 @@
     @media (max-width: 980px) {
       .hero-grid,
       .research-grid,
+      .workflow-box,
       .join-grid {
         grid-template-columns: 1fr;
       }
@@ -885,7 +1026,7 @@
         grid-template-columns: 1fr;
         gap: 3px;
       }
-      .univ-bar-inner {
+      .univ-strip-inner {
         flex-direction: column;
         align-items: flex-start;
         padding: 6px 0;
@@ -895,30 +1036,32 @@
   </style>
 </head>
 <body>
-  <div class="univ-bar">
-    <div class="wrap univ-bar-inner">
-      <div class="univ-identity">
+  <div class="univ-strip">
+    <div class="wrap univ-strip-inner">
+      <div class="univ-left">
         <img
           src="./knut-logo.png"
           alt="KNUT"
-          class="univ-mini-logo"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          class="univ-strip-logo"
+          data-fallback="./knut-logo.png.jpg"
+          onerror="handleLogoError(this, 'inline-flex')"
         />
-        <span class="univ-mini-tag" style="display:none;">KNUT</span>
+        <span class="univ-strip-tag" style="display:none;">KNUT</span>
         <span id="topUnivText"></span>
       </div>
-      <div id="topDeptText"></div>
+      <div class="univ-right" id="topDeptText"></div>
     </div>
   </div>
 
   <header>
     <div class="wrap nav-bar">
       <a href="#top" class="brand">
-        <div class="brand-logo-frame">
+        <div class="brand-logo-box">
           <img
             src="./knut-logo.png"
-            alt="KNUT Logo"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            alt="KNUT Symbol"
+            data-fallback="./knut-logo.png.jpg"
+            onerror="handleLogoError(this, 'block')"
           />
           <span class="brand-logo-fallback" style="display:none;">KNUT<br/>CBL</span>
         </div>
@@ -946,9 +1089,23 @@
 
   <main id="top">
     <section class="hero">
+      <svg class="hero-bg-art" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="960" cy="140" r="190" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 6" />
+        <circle cx="960" cy="140" r="120" stroke="#22d3ee" stroke-width="1.2" />
+        <circle cx="960" cy="140" r="52" stroke="#a5f3fc" stroke-width="1.5" />
+        <circle cx="840" cy="240" r="8" fill="#22d3ee" />
+        <circle cx="1060" cy="210" r="6" fill="#a5f3fc" />
+        <circle cx="910" cy="40" r="7" fill="#38bdf8" />
+        <line x1="840" y1="240" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+        <line x1="1060" y1="210" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+        <line x1="910" y1="40" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+        <path d="M80 520 C 260 440, 420 560, 620 470 S 960 460, 1140 380" stroke="#38bdf8" stroke-width="1.2" />
+      </svg>
+
       <div class="wrap hero-grid">
         <div>
           <div class="hero-kicker" id="heroKicker"></div>
+          <div class="hero-en-serif">Cell Biology &amp; Molecular Signaling Laboratory</div>
           <h1 id="heroTitle"></h1>
           <p class="hero-desc" id="heroDesc"></p>
           <div class="hero-cta">
@@ -970,39 +1127,41 @@
 
     <section id="research" class="sec sec-teal">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <div class="sec-kicker">RESEARCH</div>
           <h2 id="resTitle"></h2>
           <p id="resSub"></p>
         </div>
-        <div class="research-grid" id="researchGrid"></div>
+
+        <div class="research-grid reveal" id="researchGrid"></div>
+        <div class="workflow-box reveal" id="workflowBox"></div>
       </div>
     </section>
 
     <section id="people" class="sec sec-base">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <div class="sec-kicker">PEOPLE</div>
           <h2 id="peopleTitle"></h2>
           <p id="peopleSub"></p>
         </div>
 
-        <div class="pi-card" id="piBox"></div>
+        <div class="pi-card reveal" id="piBox"></div>
 
-        <h3 class="members-title" id="membersHeading"></h3>
-        <div class="members-grid" id="membersGrid"></div>
+        <h3 class="members-title reveal" id="membersHeading"></h3>
+        <div class="members-grid reveal" id="membersGrid"></div>
       </div>
     </section>
 
     <section id="publications" class="sec sec-navy">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <div class="sec-kicker">PUBLICATIONS</div>
           <h2 id="pubTitle"></h2>
           <p id="pubSub"></p>
         </div>
 
-        <div class="pub-bar">
+        <div class="pub-bar reveal">
           <span class="pub-status" id="pubStatus"></span>
           <div class="pub-actions" translate="no">
             <a
@@ -1020,20 +1179,20 @@
           </div>
         </div>
 
-        <div id="pubContent" translate="no"></div>
+        <div class="reveal" id="pubContent" translate="no"></div>
       </div>
     </section>
 
     <section id="join" class="sec sec-base">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <div class="sec-kicker">JOIN US &amp; CONTACT</div>
           <h2 id="joinTitle"></h2>
           <p id="joinSub"></p>
         </div>
 
-        <div class="join-grid" id="joinGrid"></div>
-        <div class="contact-card" id="contactBox"></div>
+        <div class="join-grid reveal" id="joinGrid"></div>
+        <div class="contact-card reveal" id="contactBox"></div>
       </div>
     </section>
   </main>
@@ -1045,7 +1204,8 @@
           src="./knut-logo.png"
           alt="KNUT"
           class="footer-logo"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          data-fallback="./knut-logo.png.jpg"
+          onerror="handleLogoError(this, 'inline-flex')"
         />
         <span class="footer-tag" style="display:none;">KNUT</span>
         <span id="footerUnivName"></span>
@@ -1055,6 +1215,22 @@
   </footer>
 
   <script>
+    function handleLogoError(imgEl, fallbackDisplay) {
+      const fb = imgEl.getAttribute("data-fallback");
+      if (fb && !imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = "1";
+        imgEl.src = fb;
+        return;
+      }
+      imgEl.style.display = "none";
+      if (imgEl.nextElementSibling) {
+        imgEl.nextElementSibling.style.display = fallbackDisplay;
+      }
+    }
+
+    // =========================================================================
+    // 연구실 데이터 영역 (교수님 및 연구원 자료 취합 후 이 객체만 업데이트하세요)
+    // =========================================================================
     const LAB_DATA = {
       pi: {
         photo: "./professor.jpg",
@@ -1080,27 +1256,35 @@
           ko: "국립한국교통대학교 증평캠퍼스 생명관 224호",
           en: "Life Sciences Bldg. Rm. 224, KNUT Jeungpyeong Campus",
         },
+        address: {
+          ko: "27909 충청북도 증평군 대학로 61 (증평캠퍼스)",
+          en: "61 Daehak-ro, Jeungpyeong-eup, Jeungpyeong-gun, Chungbuk 27909, Korea",
+        },
         tel: "043-820-5254",
         email: "chosg@ut.ac.kr",
       },
 
       members: [
         {
+          initials: "AK",
           name: { ko: "Ashfaq Ali Khan", en: "Ashfaq Ali Khan" },
           role: { ko: "박사과정", en: "Ph.D. Researcher" },
           topic: { ko: "", en: "" },
         },
         {
+          initials: "KJ",
           name: { ko: "김권중", en: "Kwon-Jung Kim" },
           role: { ko: "석사과정", en: "M.S. Researcher" },
           topic: { ko: "", en: "" },
         },
         {
+          initials: "KH",
           name: { ko: "이건희", en: "Kun-Hee Lee" },
           role: { ko: "학부연구원", en: "Undergraduate Researcher" },
           topic: { ko: "", en: "" },
         },
         {
+          initials: "DH",
           name: { ko: "문동현", en: "Dong-Hyun Moon" },
           role: { ko: "학부연구원", en: "Undergraduate Researcher" },
           topic: { ko: "", en: "" },
@@ -1113,7 +1297,7 @@
 
     const I18N = {
       ko: {
-        docTitle: "Cell Biology Lab · 조성국 교수 연구실 | 국립한국교통대학교",
+        docTitle: "Cell Biology Laboratory · 조성국 교수 연구실 | 국립한국교통대학교",
         topUnivText: "국립한국교통대학교 · Korea National University of Transportation",
         topDeptText: "증평캠퍼스 · 생명공학전공",
         brandTitle: "Cell Biology Lab · 조성국 교수 연구실",
@@ -1166,6 +1350,23 @@
             tags: ["Mammalian Cells", "Molecular Assays", "Genetics"],
           },
         ],
+        workflow: [
+          {
+            step: "APPROACH 01",
+            title: "Cellular Model & Phenotyping",
+            desc: "포유류 세포주 기반 생존·증식·이동 기능 평가",
+          },
+          {
+            step: "APPROACH 02",
+            title: "Molecular & Signaling Analysis",
+            desc: "수용체 및 하위 신호전달 경로의 분자적 기전 검증",
+          },
+          {
+            step: "APPROACH 03",
+            title: "Genomic & Integrative Insight",
+            desc: "유전체·전사체 분석과 실험 데이터의 체계적 통합",
+          },
+        ],
         peopleTitle: "연구진",
         peopleSub: "지도교수 및 현재 연구실에 소속된 연구원 구성입니다.",
         labelEdu: "학력",
@@ -1196,13 +1397,14 @@
         ],
         contactOfficeLabel: "교수 연구실",
         contactLabLabel: "실험실",
+        contactAddrLabel: "캠퍼스 주소",
         contactTelLabel: "전화번호",
         contactEmailLabel: "문의 이메일",
         footerUnivName: "세포생물학 실험실 · 국립한국교통대학교 생명공학전공",
         footerDetail: "교수 연구실: 생명관 201호 · 실험실: 생명관 224호 · Tel: 043-820-5254",
       },
       en: {
-        docTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho | KNUT",
+        docTitle: "Cell Biology Laboratory · Prof. Seong-Kuk Cho | KNUT",
         topUnivText: "Korea National University of Transportation (KNUT)",
         topDeptText: "Jeungpyeong Campus · Dept. of Biotechnology",
         brandTitle: "Cell Biology Lab · Prof. Seong-Kuk Cho",
@@ -1255,6 +1457,23 @@
             tags: ["Mammalian Cells", "Molecular Assays", "Genetics"],
           },
         ],
+        workflow: [
+          {
+            step: "APPROACH 01",
+            title: "Cellular Model & Phenotyping",
+            desc: "Mammalian cell viability, proliferation, and migration assays",
+          },
+          {
+            step: "APPROACH 02",
+            title: "Molecular & Signaling Analysis",
+            desc: "Dissecting receptor and downstream molecular cascades",
+          },
+          {
+            step: "APPROACH 03",
+            title: "Genomic & Integrative Insight",
+            desc: "Integrating transcriptomic/genomic data with wet-lab validation",
+          },
+        ],
         peopleTitle: "People",
         peopleSub: "Principal Investigator and current laboratory members.",
         labelEdu: "Education",
@@ -1285,6 +1504,7 @@
         ],
         contactOfficeLabel: "Office",
         contactLabLabel: "Laboratory",
+        contactAddrLabel: "Campus Address",
         contactTelLabel: "Tel",
         contactEmailLabel: "E-mail",
         footerUnivName: "Cell Biology Lab · Dept. of Biotechnology, KNUT",
@@ -1360,6 +1580,17 @@
         )
         .join("");
 
+      document.getElementById("workflowBox").innerHTML = t.workflow
+        .map(
+          (w) => `
+          <div class="wf-step">
+            <span class="wf-label">${escapeHtml(w.step)}</span>
+            <div class="wf-title">${escapeHtml(w.title)}</div>
+            <div class="wf-desc">${escapeHtml(w.desc)}</div>
+          </div>`
+        )
+        .join("");
+
       renderPeople();
       renderPublications();
 
@@ -1378,6 +1609,7 @@
       document.getElementById("contactBox").innerHTML = `
         <div class="contact-item"><strong>${escapeHtml(t.contactOfficeLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.office[lang])}</span></div>
         <div class="contact-item"><strong>${escapeHtml(t.contactLabLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.labRoom[lang])}</span></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactAddrLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.address[lang])}</span></div>
         <div class="contact-item"><strong>${escapeHtml(t.contactTelLabel)}:</strong><a href="tel:${escapeHtml(LAB_DATA.pi.tel)}">${escapeHtml(LAB_DATA.pi.tel)}</a></div>
         <div class="contact-item"><strong>${escapeHtml(t.contactEmailLabel)}:</strong><a href="mailto:${escapeHtml(LAB_DATA.pi.email)}" style="color: var(--teal-dark); text-decoration: underline;">${escapeHtml(LAB_DATA.pi.email)}</a></div>
       `;
@@ -1425,7 +1657,10 @@
         .map(
           (m) => `
           <article class="member-card">
-            <div class="member-badge">${escapeHtml(m.role[lang])}</div>
+            <div class="member-top">
+              <div class="member-avatar">${escapeHtml(m.initials || "")}</div>
+              <div class="member-badge">${escapeHtml(m.role[lang])}</div>
+            </div>
             <div class="member-name">${escapeHtml(m.name[lang])}</div>
             <div class="member-topic">${escapeHtml(m.topic[lang] || "")}</div>
           </article>`
@@ -1476,6 +1711,21 @@
         </div>
       `;
     }
+
+    // Subtle scroll reveal observer
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
     setLang("ko");
   </script>
