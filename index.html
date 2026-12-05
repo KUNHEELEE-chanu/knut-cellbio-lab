@@ -12,35 +12,35 @@
   />
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f5f8fb;
       --surface: #ffffff;
       --surface-soft: #eef3f8;
-      --surface-teal: #eef7f9;
-      --ink: #0c192c;
+      --surface-teal: #edf6f8;
+      --ink: #0b182a;
       --ink-sub: #334155;
       --muted: #64748b;
-      --line: #dde5ef;
-      --line-strong: #c5d1e0;
+      --line: #dce4ee;
+      --line-strong: #c2d0e0;
 
-      /* Signature Palette: Deep Navy + Bio Teal, restrained KNUT Burgundy accent */
-      --navy: #0b2035;
-      --navy-deep: #061220;
-      --navy-mid: #153759;
+      /* Refined Academic Palette: Deep Navy + Bio Teal + Restrained KNUT Burgundy */
+      --navy: #0a1f34;
+      --navy-deep: #05101d;
+      --navy-mid: #143556;
       --teal: #0e7490;
-      --teal-dark: #09586e;
-      --teal-light: #22d3ee;
-      --teal-soft: #e6f5f8;
+      --teal-dark: #085970;
+      --teal-bright: #22d3ee;
+      --teal-soft: #e5f5f8;
       --burgundy: #7a1c2e;
       --burgundy-soft: #f9ecee;
 
-      --max-w: 1200px;
+      --max-w: 1220px;
       --r-sm: 8px;
       --r-md: 14px;
       --r-lg: 22px;
-      --shadow-xs: 0 2px 8px rgba(11, 32, 53, 0.04);
-      --shadow-sm: 0 6px 22px rgba(11, 32, 53, 0.06);
-      --shadow-md: 0 16px 40px rgba(11, 32, 53, 0.1);
-      --shadow-hero: 0 28px 64px rgba(4, 13, 24, 0.36);
+      --shadow-xs: 0 2px 10px rgba(10, 31, 52, 0.04);
+      --shadow-sm: 0 8px 24px rgba(10, 31, 52, 0.06);
+      --shadow-md: 0 18px 44px rgba(10, 31, 52, 0.1);
+      --shadow-hero: 0 30px 68px rgba(3, 11, 20, 0.42);
     }
 
     * {
@@ -72,7 +72,6 @@
       margin: 0 auto;
     }
 
-    /* Reveal animation */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -85,10 +84,10 @@
       transform: translateY(0);
     }
 
-    /* Top University Strip */
+    /* Top University Bar */
     .univ-strip {
       background: var(--navy-deep);
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       font-size: 12px;
       border-bottom: 2px solid var(--burgundy);
     }
@@ -97,25 +96,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 36px;
+      min-height: 38px;
       gap: 16px;
     }
 
     .univ-left {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-weight: 600;
     }
 
     .univ-strip-logo {
-      height: 18px;
-      width: 18px;
+      height: 20px;
+      width: 20px;
       object-fit: contain;
       background: #ffffff;
       border-radius: 50%;
       padding: 1px;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .univ-strip-tag {
@@ -132,16 +132,17 @@
     }
 
     .univ-right {
-      color: rgba(226, 232, 240, 0.8);
+      color: rgba(226, 232, 240, 0.82);
       font-size: 11.5px;
+      font-weight: 500;
     }
 
-    /* Sticky Header */
+    /* Sticky Navigation Header */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.93);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -150,22 +151,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 76px;
+      min-height: 78px;
       gap: 24px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 14px;
     }
 
     .brand-logo-box {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #ffffff;
-      border: 1px solid var(--line-strong);
+      border: 1.5px solid var(--line-strong);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -191,7 +192,7 @@
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--navy);
       letter-spacing: -0.015em;
@@ -201,7 +202,8 @@
     .brand-sub {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.3;
+      line-height: 1.35;
+      margin-top: 1px;
     }
 
     .nav-right {
@@ -213,7 +215,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
       font-size: 14px;
       font-weight: 600;
       color: var(--ink-sub);
@@ -232,8 +234,8 @@
       bottom: -2px;
       width: 0;
       height: 2px;
-      background: var(--teal);
-      transition: width 0.2s ease;
+      background: linear-gradient(90deg, var(--teal), var(--navy));
+      transition: width 0.22s ease;
     }
 
     nav a:hover {
@@ -269,15 +271,15 @@
       color: #ffffff;
     }
 
-    /* Hero Section with Molecular SVG Art */
+    /* Hero Section */
     .hero {
       position: relative;
-      padding: 92px 0 84px;
+      padding: 96px 0 88px;
       color: #ffffff;
       background:
-        radial-gradient(circle at 82% 18%, rgba(14, 116, 144, 0.42), transparent 46%),
-        radial-gradient(circle at 14% 88%, rgba(21, 55, 89, 0.72), transparent 54%),
-        linear-gradient(135deg, #061220 0%, #0b2035 56%, #112b45 100%);
+        radial-gradient(circle at 83% 20%, rgba(14, 116, 144, 0.42), transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(20, 53, 86, 0.78), transparent 54%),
+        linear-gradient(135deg, #05101d 0%, #0a1f34 55%, #112c47 100%);
       overflow: hidden;
     }
 
@@ -285,7 +287,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.24;
+      opacity: 0.25;
       z-index: 1;
     }
 
@@ -293,8 +295,8 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 52px;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 54px;
       align-items: center;
     }
 
@@ -305,24 +307,24 @@
       font-size: 12.5px;
       font-weight: 600;
       color: #a5f3fc;
-      background: rgba(14, 116, 144, 0.24);
+      background: rgba(14, 116, 144, 0.25);
       border: 1px solid rgba(165, 243, 252, 0.28);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-en-serif {
       font-family: "Newsreader", Georgia, serif;
-      font-size: 18px;
+      font-size: 18.5px;
       font-style: italic;
-      color: rgba(165, 243, 252, 0.86);
+      color: rgba(165, 243, 252, 0.9);
       margin-bottom: 10px;
       letter-spacing: 0.01em;
     }
 
     .hero h1 {
-      font-size: clamp(32px, 4.3vw, 48px);
+      font-size: clamp(32px, 4.3vw, 49px);
       line-height: 1.18;
       letter-spacing: -0.025em;
       font-weight: 800;
@@ -332,7 +334,7 @@
 
     .hero-desc {
       font-size: 16.5px;
-      color: rgba(241, 245, 249, 0.88);
+      color: rgba(241, 245, 249, 0.9);
       max-width: 58ch;
       margin-bottom: 30px;
     }
@@ -361,7 +363,7 @@
       background: #ffffff;
       color: var(--navy);
       border: 1px solid #ffffff;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     }
 
     .btn-light:hover {
@@ -422,6 +424,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 18px;
+      gap: 8px;
     }
 
     .hero-panel-kicker {
@@ -433,13 +436,25 @@
       color: var(--teal-dark);
     }
 
-    .hero-panel-pill {
+    .hero-panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
       color: var(--navy);
-      background: var(--surface-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
+    }
+
+    .hero-panel-logo {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #ffffff;
     }
 
     .pillar {
@@ -470,7 +485,7 @@
 
     /* Sections */
     section.sec {
-      padding: 88px 0;
+      padding: 90px 0;
     }
 
     section.sec-base {
@@ -478,13 +493,13 @@
     }
 
     section.sec-teal {
-      background: linear-gradient(180deg, #ecf6f8 0%, #f5f9fb 100%);
+      background: linear-gradient(180deg, #ebf6f8 0%, #f5f9fb 100%);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
 
     section.sec-navy {
-      background: linear-gradient(180deg, #eaf0f7 0%, #f5f8fb 100%);
+      background: linear-gradient(180deg, #e9eff6 0%, #f5f8fb 100%);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
@@ -517,7 +532,7 @@
       color: var(--muted);
     }
 
-    /* Research Cards */
+    /* Research Grid */
     .research-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -590,7 +605,7 @@
       border-radius: 6px;
     }
 
-    /* Experimental Approach Workflow Strip */
+    /* Workflow Strip */
     .workflow-box {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -941,7 +956,7 @@
     /* Footer */
     footer {
       background: var(--navy-deep);
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.86);
       padding: 42px 0;
       font-size: 13.5px;
       border-top: 2px solid var(--burgundy);
@@ -958,19 +973,20 @@
     .footer-univ {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 700;
       color: #ffffff;
     }
 
     .footer-logo {
-      height: 24px;
-      width: 24px;
+      height: 26px;
+      width: 26px;
       object-fit: contain;
       background: #ffffff;
       border-radius: 50%;
       padding: 1px;
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .footer-tag {
@@ -987,7 +1003,7 @@
     }
 
     .footer-detail {
-      color: rgba(226, 232, 240, 0.78);
+      color: rgba(226, 232, 240, 0.8);
       font-size: 13px;
     }
 
@@ -1040,11 +1056,10 @@
     <div class="wrap univ-strip-inner">
       <div class="univ-left">
         <img
-          src="./knut-logo.png"
+          src="./knut-logo.jpg"
           alt="KNUT"
           class="univ-strip-logo"
-          data-fallback="./knut-logo.png.jpg"
-          onerror="handleLogoError(this, 'inline-flex')"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
         />
         <span class="univ-strip-tag" style="display:none;">KNUT</span>
         <span id="topUnivText"></span>
@@ -1058,10 +1073,9 @@
       <a href="#top" class="brand">
         <div class="brand-logo-box">
           <img
-            src="./knut-logo.png"
+            src="./knut-logo.jpg"
             alt="KNUT Symbol"
-            data-fallback="./knut-logo.png.jpg"
-            onerror="handleLogoError(this, 'block')"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
           />
           <span class="brand-logo-fallback" style="display:none;">KNUT<br/>CBL</span>
         </div>
@@ -1118,7 +1132,10 @@
         <aside class="hero-panel">
           <div class="hero-panel-top">
             <span class="hero-panel-kicker" id="panelKicker"></span>
-            <span class="hero-panel-pill">KNUT · BIO</span>
+            <span class="hero-panel-badge">
+              <img src="./knut-logo.jpg" alt="" class="hero-panel-logo" onerror="this.style.display='none';" />
+              <span>KNUT · BIO</span>
+            </span>
           </div>
           <div id="pillarsContainer"></div>
         </aside>
@@ -1201,11 +1218,10 @@
     <div class="wrap footer-inner">
       <div class="footer-univ">
         <img
-          src="./knut-logo.png"
+          src="./knut-logo.jpg"
           alt="KNUT"
           class="footer-logo"
-          data-fallback="./knut-logo.png.jpg"
-          onerror="handleLogoError(this, 'inline-flex')"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
         />
         <span class="footer-tag" style="display:none;">KNUT</span>
         <span id="footerUnivName"></span>
@@ -1215,22 +1231,6 @@
   </footer>
 
   <script>
-    function handleLogoError(imgEl, fallbackDisplay) {
-      const fb = imgEl.getAttribute("data-fallback");
-      if (fb && !imgEl.dataset.triedFallback) {
-        imgEl.dataset.triedFallback = "1";
-        imgEl.src = fb;
-        return;
-      }
-      imgEl.style.display = "none";
-      if (imgEl.nextElementSibling) {
-        imgEl.nextElementSibling.style.display = fallbackDisplay;
-      }
-    }
-
-    // =========================================================================
-    // 연구실 데이터 영역 (교수님 및 연구원 자료 취합 후 이 객체만 업데이트하세요)
-    // =========================================================================
     const LAB_DATA = {
       pi: {
         photo: "./professor.jpg",
@@ -1712,7 +1712,6 @@
       `;
     }
 
-    // Subtle scroll reveal observer
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
