@@ -12,15 +12,15 @@
   />
   <style>
     :root {
-      --bg: #f5f8fb;
+      --bg: #f6f8fb;
       --surface: #ffffff;
       --surface-soft: #eef3f8;
-      --surface-teal: #edf6f8;
+      --surface-teal: #eef6f8;
       --ink: #0b182a;
       --ink-sub: #334155;
       --muted: #64748b;
-      --line: #dce4ee;
-      --line-strong: #c2d0e0;
+      --line: #dde5ef;
+      --line-strong: #c5d1e0;
 
       /* Refined Academic Palette: Deep Navy + Bio Teal + Restrained KNUT Burgundy */
       --navy: #0a1f34;
@@ -28,18 +28,17 @@
       --navy-mid: #143556;
       --teal: #0e7490;
       --teal-dark: #085970;
-      --teal-bright: #22d3ee;
       --teal-soft: #e5f5f8;
       --burgundy: #7a1c2e;
       --burgundy-soft: #f9ecee;
 
-      --max-w: 1220px;
+      --max-w: 1200px;
       --r-sm: 8px;
       --r-md: 14px;
       --r-lg: 22px;
       --shadow-xs: 0 2px 10px rgba(10, 31, 52, 0.04);
-      --shadow-sm: 0 8px 24px rgba(10, 31, 52, 0.06);
-      --shadow-md: 0 18px 44px rgba(10, 31, 52, 0.1);
+      --shadow-sm: 0 8px 24px rgba(10, 31, 52, 0.05);
+      --shadow-md: 0 18px 44px rgba(10, 31, 52, 0.09);
       --shadow-hero: 0 30px 68px rgba(3, 11, 20, 0.42);
     }
 
@@ -57,7 +56,7 @@
       font-family: "Noto Sans KR", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.72;
+      line-height: 1.74;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -74,7 +73,7 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(16px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -132,7 +131,7 @@
     }
 
     .univ-right {
-      color: rgba(226, 232, 240, 0.82);
+      color: rgba(226, 232, 240, 0.84);
       font-size: 11.5px;
       font-weight: 500;
     }
@@ -142,7 +141,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.93);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -274,7 +273,7 @@
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 96px 0 88px;
+      padding: 98px 0 90px;
       color: #ffffff;
       background:
         radial-gradient(circle at 83% 20%, rgba(14, 116, 144, 0.42), transparent 46%),
@@ -287,7 +286,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.25;
+      opacity: 0.24;
       z-index: 1;
     }
 
@@ -307,7 +306,7 @@
       font-size: 12.5px;
       font-weight: 600;
       color: #a5f3fc;
-      background: rgba(14, 116, 144, 0.25);
+      background: rgba(14, 116, 144, 0.24);
       border: 1px solid rgba(165, 243, 252, 0.28);
       padding: 6px 14px;
       border-radius: 999px;
@@ -414,7 +413,7 @@
       background: rgba(255, 255, 255, 0.98);
       color: var(--ink);
       border-radius: var(--r-lg);
-      padding: 30px;
+      padding: 32px;
       box-shadow: var(--shadow-hero);
       border-top: 4px solid var(--teal);
     }
@@ -458,7 +457,7 @@
     }
 
     .pillar {
-      padding: 15px 0;
+      padding: 16px 0;
       border-top: 1px solid var(--line);
     }
 
@@ -485,7 +484,7 @@
 
     /* Sections */
     section.sec {
-      padding: 90px 0;
+      padding: 92px 0;
     }
 
     section.sec-base {
@@ -505,7 +504,7 @@
     }
 
     .sec-head {
-      margin-bottom: 44px;
+      margin-bottom: 46px;
       max-width: 72ch;
     }
 
@@ -545,13 +544,13 @@
       border: 1px solid var(--line);
       border-top: 4px solid var(--navy);
       border-radius: var(--r-md);
-      padding: 30px;
+      padding: 32px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .research-card:hover {
@@ -610,7 +609,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 26px 30px;
+      padding: 28px 32px;
       box-shadow: var(--shadow-xs);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -621,7 +620,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      padding-left: 14px;
+      padding-left: 15px;
       border-left: 3px solid var(--teal);
     }
 
@@ -651,8 +650,8 @@
       border: 1px solid var(--line);
       border-left: 5px solid var(--navy);
       border-radius: var(--r-lg);
-      padding: 36px;
-      margin-bottom: 42px;
+      padding: 38px;
+      margin-bottom: 44px;
       box-shadow: var(--shadow-sm);
       display: grid;
       grid-template-columns: 184px 1fr;
@@ -753,7 +752,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 24px;
+      padding: 26px;
       box-shadow: var(--shadow-xs);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -915,7 +914,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 28px;
+      padding: 30px;
       box-shadow: var(--shadow-xs);
     }
 
@@ -1237,7 +1236,7 @@
         name: { ko: "조성국", en: "Seong-Kuk Cho, Ph.D." },
         roleBadge: { ko: "지도교수 · 연구책임자", en: "PRINCIPAL INVESTIGATOR" },
         affil: {
-          ko: "국립한국교통대학교 생명공학전공 교수",
+          ko: "국립한국교통대학교 생명공학과 교수",
           en: "Professor · Department of Biotechnology, KNUT",
         },
         education: {
@@ -1274,7 +1273,7 @@
         {
           initials: "KJ",
           name: { ko: "김권중", en: "Kwon-Jung Kim" },
-          role: { ko: "석사과정", en: "M.S. Researcher" },
+          role: { ko: "석사 연구원", en: "M.S. Researcher" },
           topic: { ko: "", en: "" },
         },
         {
@@ -1299,14 +1298,14 @@
       ko: {
         docTitle: "Cell Biology Laboratory · 조성국 교수 연구실 | 국립한국교통대학교",
         topUnivText: "국립한국교통대학교 · Korea National University of Transportation",
-        topDeptText: "증평캠퍼스 · 생명공학전공",
+        topDeptText: "증평캠퍼스 · 생명공학과",
         brandTitle: "Cell Biology Lab · 조성국 교수 연구실",
-        brandSub: "국립한국교통대학교 생명공학전공",
+        brandSub: "국립한국교통대학교 생명공학과",
         navResearch: "연구분야",
         navPeople: "연구진",
         navPubs: "논문",
         navJoin: "지원·문의",
-        heroKicker: "국립한국교통대학교 증평캠퍼스 · 생명공학전공",
+        heroKicker: "국립한국교통대학교 증평캠퍼스 · 생명공학과",
         heroTitle: "세포 신호전달과 종양 생물학의 분자 기전을 탐구합니다",
         heroDesc:
           "세포생물학 실험실은 수용체 매개 신호전달, 종양 생물학, 기능적 세포 모델을 중심으로 생명현상의 핵심 기전을 규명하고 학문적·중개적 가치를 지닌 연구를 수행합니다.",
@@ -1388,7 +1387,7 @@
         joinCards: [
           {
             title: "학부 연구원 (Undergraduate)",
-            desc: "생명공학전공 및 관련 전공 학부생을 대상으로 실험실 기초 훈련, 연구 참여 및 학술 활동 기회를 제공합니다. 관심 있는 학생은 지도교수 이메일로 문의해 주세요.",
+            desc: "생명공학과 및 관련 전공 학부생을 대상으로 실험실 기초 훈련, 연구 참여 및 학술 활동 기회를 제공합니다. 관심 있는 학생은 지도교수 이메일로 문의해 주세요.",
           },
           {
             title: "대학원 진학 및 연구 (Graduate)",
@@ -1400,7 +1399,7 @@
         contactAddrLabel: "캠퍼스 주소",
         contactTelLabel: "전화번호",
         contactEmailLabel: "문의 이메일",
-        footerUnivName: "세포생물학 실험실 · 국립한국교통대학교 생명공학전공",
+        footerUnivName: "세포생물학 실험실 · 국립한국교통대학교 생명공학과",
         footerDetail: "교수 연구실: 생명관 201호 · 실험실: 생명관 224호 · Tel: 043-820-5254",
       },
       en: {
