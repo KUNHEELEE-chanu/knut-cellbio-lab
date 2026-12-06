@@ -12,25 +12,25 @@
   />
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f5f8fb;
       --surface: #ffffff;
       --surface-soft: #eef3f8;
-      --surface-teal: #eef6f8;
+      --surface-teal: #eaf5f7;
       --ink: #0b182a;
       --ink-sub: #334155;
       --muted: #64748b;
-      --line: #dde5ef;
-      --line-strong: #c5d1e0;
+      --line: #dce4ee;
+      --line-strong: #c2d0e0;
 
-      /* Refined Academic Palette: Deep Navy + Bio Teal + Restrained KNUT Burgundy */
+      /* Signature Palette: Deep Navy + Bio Teal + Restrained KNUT Burgundy */
       --navy: #0a1f34;
       --navy-deep: #05101d;
       --navy-mid: #143556;
       --teal: #0e7490;
       --teal-dark: #085970;
+      --teal-bright: #22d3ee;
       --teal-soft: #e5f5f8;
       --burgundy: #7a1c2e;
-      --burgundy-soft: #f9ecee;
 
       --max-w: 1200px;
       --r-sm: 8px;
@@ -38,7 +38,7 @@
       --r-lg: 22px;
       --shadow-xs: 0 2px 10px rgba(10, 31, 52, 0.04);
       --shadow-sm: 0 8px 24px rgba(10, 31, 52, 0.05);
-      --shadow-md: 0 18px 44px rgba(10, 31, 52, 0.09);
+      --shadow-md: 0 18px 44px rgba(10, 31, 52, 0.1);
       --shadow-hero: 0 30px 68px rgba(3, 11, 20, 0.42);
     }
 
@@ -71,9 +71,22 @@
       margin: 0 auto;
     }
 
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, var(--burgundy) 0%, var(--teal) 55%, var(--teal-bright) 100%);
+      transition: width 0.08s linear;
+    }
+
+    /* Reveal animation */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(18px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -141,7 +154,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -276,8 +289,8 @@
       padding: 98px 0 90px;
       color: #ffffff;
       background:
-        radial-gradient(circle at 83% 20%, rgba(14, 116, 144, 0.42), transparent 46%),
-        radial-gradient(circle at 14% 88%, rgba(20, 53, 86, 0.78), transparent 54%),
+        radial-gradient(circle at 83% 20%, rgba(14, 116, 144, 0.44), transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(20, 53, 86, 0.8), transparent 54%),
         linear-gradient(135deg, #05101d 0%, #0a1f34 55%, #112c47 100%);
       overflow: hidden;
     }
@@ -286,8 +299,27 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.24;
+      opacity: 0.26;
       z-index: 1;
+    }
+
+    .hero-orbit-slow {
+      transform-origin: 960px 140px;
+      animation: orbitSpin 42s linear infinite;
+    }
+
+    .hero-pulse {
+      animation: softPulse 4.5s ease-in-out infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
     }
 
     .hero-grid {
@@ -306,7 +338,7 @@
       font-size: 12.5px;
       font-weight: 600;
       color: #a5f3fc;
-      background: rgba(14, 116, 144, 0.24);
+      background: rgba(14, 116, 144, 0.25);
       border: 1px solid rgba(165, 243, 252, 0.28);
       padding: 6px 14px;
       border-radius: 999px;
@@ -367,7 +399,7 @@
 
     .btn-light:hover {
       background: var(--surface-soft);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .btn-ghost {
@@ -378,7 +410,7 @@
 
     .btn-ghost:hover {
       background: rgba(255, 255, 255, 0.16);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .btn-outline {
@@ -407,15 +439,23 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 5px 12px;
       border-radius: 999px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-tag:hover {
+      border-color: rgba(165, 243, 252, 0.5);
+      background: rgba(14, 116, 144, 0.22);
     }
 
     .hero-panel {
+      position: relative;
       background: rgba(255, 255, 255, 0.98);
       color: var(--ink);
       border-radius: var(--r-lg);
       padding: 32px;
       box-shadow: var(--shadow-hero);
       border-top: 4px solid var(--teal);
+      overflow: hidden;
     }
 
     .hero-panel-top {
@@ -459,6 +499,7 @@
     .pillar {
       padding: 16px 0;
       border-top: 1px solid var(--line);
+      transition: transform 0.2s ease;
     }
 
     .pillar:first-of-type {
@@ -468,6 +509,10 @@
 
     .pillar:last-of-type {
       padding-bottom: 0;
+    }
+
+    .pillar:hover {
+      transform: translateX(4px);
     }
 
     .pillar-title {
@@ -531,6 +576,30 @@
       color: var(--muted);
     }
 
+    /* Interactive Glow Card Base */
+    .glow-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(14, 116, 144, 0.08),
+        transparent 65%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+
     /* Research Grid */
     .research-grid {
       display: grid;
@@ -550,11 +619,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .research-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       box-shadow: var(--shadow-md);
     }
 
@@ -749,7 +818,6 @@
     }
 
     .member-card {
-      position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-top: 3px solid var(--navy);
@@ -760,7 +828,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 18px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .member-card:nth-child(2) {
@@ -773,8 +841,8 @@
     }
 
     .member-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-sm);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
     }
 
     .member-top {
@@ -828,6 +896,7 @@
 
     .member-dept {
       font-size: 12.5px;
+      font-weight: 600;
       color: var(--ink-sub);
       margin-top: 8px;
     }
@@ -979,6 +1048,12 @@
       border-radius: var(--r-md);
       padding: 30px;
       box-shadow: var(--shadow-xs);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .join-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
     }
 
     .join-card h3 {
@@ -1117,6 +1192,8 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <div class="univ-strip">
     <div class="wrap univ-strip-inner">
       <div class="univ-left">
@@ -1169,15 +1246,19 @@
   <main id="top">
     <section class="hero">
       <svg class="hero-bg-art" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="960" cy="140" r="190" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 6" />
-        <circle cx="960" cy="140" r="120" stroke="#22d3ee" stroke-width="1.2" />
-        <circle cx="960" cy="140" r="52" stroke="#a5f3fc" stroke-width="1.5" />
-        <circle cx="840" cy="240" r="8" fill="#22d3ee" />
-        <circle cx="1060" cy="210" r="6" fill="#a5f3fc" />
-        <circle cx="910" cy="40" r="7" fill="#38bdf8" />
-        <line x1="840" y1="240" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
-        <line x1="1060" y1="210" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
-        <line x1="910" y1="40" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+        <g class="hero-orbit-slow">
+          <circle cx="960" cy="140" r="190" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 6" />
+          <circle cx="840" cy="240" r="8" fill="#22d3ee" />
+          <circle cx="1060" cy="210" r="6" fill="#a5f3fc" />
+          <circle cx="910" cy="40" r="7" fill="#38bdf8" />
+        </g>
+        <g class="hero-pulse">
+          <circle cx="960" cy="140" r="120" stroke="#22d3ee" stroke-width="1.2" />
+          <circle cx="960" cy="140" r="52" stroke="#a5f3fc" stroke-width="1.5" />
+          <line x1="840" y1="240" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+          <line x1="1060" y1="210" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+          <line x1="910" y1="40" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+        </g>
         <path d="M80 520 C 260 440, 420 560, 620 470 S 960 460, 1140 380" stroke="#38bdf8" stroke-width="1.2" />
       </svg>
 
@@ -1194,7 +1275,7 @@
           <div class="hero-tags" id="heroTags"></div>
         </div>
 
-        <aside class="hero-panel">
+        <aside class="hero-panel glow-card">
           <div class="hero-panel-top">
             <span class="hero-panel-kicker" id="panelKicker"></span>
             <span class="hero-panel-badge">
@@ -1228,7 +1309,7 @@
           <p id="peopleSub"></p>
         </div>
 
-        <div class="pi-card reveal" id="piBox"></div>
+        <div class="pi-card glow-card reveal" id="piBox"></div>
 
         <h3 class="members-title reveal" id="membersHeading"></h3>
         <div class="members-grid reveal" id="membersGrid"></div>
@@ -1333,9 +1414,9 @@
         {
           initials: "AK",
           name: { ko: "Ashfaq Ali Khan", en: "Ashfaq Ali Khan" },
-          subname: { ko: "Doctoral Researcher", en: "Ph.D. Candidate" },
+          subname: { ko: "Doctoral Researcher", en: "Ph.D. Researcher" },
           role: { ko: "박사과정", en: "Ph.D. Researcher" },
-          dept: { ko: "생명공학과 · Cell Biology Lab", en: "Dept. of Biotechnology · Cell Biology Lab" },
+          dept: { ko: "", en: "" },
           topic: { ko: "", en: "" },
           email: "",
         },
@@ -1344,7 +1425,7 @@
           name: { ko: "김권중", en: "Kwon-Jung Kim" },
           subname: { ko: "Kwon-Jung Kim", en: "M.S. Researcher" },
           role: { ko: "석사 연구원", en: "M.S. Researcher" },
-          dept: { ko: "생명공학과 · Cell Biology Lab", en: "Dept. of Biotechnology · Cell Biology Lab" },
+          dept: { ko: "", en: "" },
           topic: { ko: "", en: "" },
           email: "gwonjung1107@ut.ac.kr",
         },
@@ -1353,7 +1434,7 @@
           name: { ko: "이건희", en: "Kun-Hee Lee" },
           subname: { ko: "Kun-Hee Lee", en: "Undergraduate Researcher" },
           role: { ko: "학부연구원", en: "Undergraduate Researcher" },
-          dept: { ko: "생명공학과 · Cell Biology Lab", en: "Dept. of Biotechnology · Cell Biology Lab" },
+          dept: { ko: "생명공학과", en: "Dept. of Biotechnology" },
           topic: { ko: "", en: "" },
           email: "4750asd@a.ut.ac.kr",
         },
@@ -1362,7 +1443,7 @@
           name: { ko: "문동현", en: "Dong-Hyun Moon" },
           subname: { ko: "Dong-Hyun Moon", en: "Undergraduate Researcher" },
           role: { ko: "학부연구원", en: "Undergraduate Researcher" },
-          dept: { ko: "생명공학과 · Cell Biology Lab", en: "Dept. of Biotechnology · Cell Biology Lab" },
+          dept: { ko: "식품영양학과 · 생명공학과 복수전공", en: "Food & Nutrition · Biotechnology Double Major" },
           topic: { ko: "", en: "" },
           email: "mdmd41151@gmail.com",
         },
@@ -1646,7 +1727,7 @@
       document.getElementById("researchGrid").innerHTML = t.researchAreas
         .map(
           (r) => `
-          <article class="research-card">
+          <article class="research-card glow-card">
             <div>
               <div class="research-num">${escapeHtml(r.num)}</div>
               <h3>${escapeHtml(r.title)}</h3>
@@ -1678,7 +1759,7 @@
       document.getElementById("joinGrid").innerHTML = t.joinCards
         .map(
           (j) => `
-          <article class="join-card">
+          <article class="join-card glow-card">
             <h3>${escapeHtml(j.title)}</h3>
             <p>${escapeHtml(j.desc)}</p>
           </article>`
@@ -1695,6 +1776,7 @@
 
       document.getElementById("footerUnivName").textContent = t.footerUnivName;
       document.getElementById("footerDetail").textContent = t.footerDetail;
+      bindGlowCards();
     }
 
     function renderPeople() {
@@ -1739,7 +1821,7 @@
             : `<span class="member-mail-empty">${escapeHtml(t.memberMailPending)}</span>`;
 
           return `
-          <article class="member-card">
+          <article class="member-card glow-card">
             <div>
               <div class="member-top">
                 <div class="member-avatar">${escapeHtml(m.initials || "")}</div>
@@ -1747,7 +1829,7 @@
               </div>
               <div class="member-name">${escapeHtml(m.name[lang])}</div>
               ${m.subname?.[lang] && m.subname[lang] !== m.name[lang] ? `<div class="member-subname">${escapeHtml(m.subname[lang])}</div>` : ""}
-              <div class="member-dept">${escapeHtml(m.dept?.[lang] || "")}</div>
+              ${m.dept?.[lang] ? `<div class="member-dept">${escapeHtml(m.dept[lang])}</div>` : ""}
               ${m.topic?.[lang] ? `<div class="member-topic">${escapeHtml(m.topic[lang])}</div>` : ""}
             </div>
             <div class="member-footer">
@@ -1801,6 +1883,30 @@
         </div>
       `;
     }
+
+    function bindGlowCards() {
+      document.querySelectorAll(".glow-card").forEach((card) => {
+        if (card.dataset.glowBound) return;
+        card.dataset.glowBound = "1";
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+        const bar = document.getElementById("scrollProgress");
+        if (bar) bar.style.width = `${pct}%`;
+      },
+      { passive: true }
+    );
 
     const io = new IntersectionObserver(
       (entries) => {
