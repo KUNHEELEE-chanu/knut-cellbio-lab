@@ -12,7 +12,7 @@
   />
   <style>
     :root {
-      --bg: #f5f8fb;
+      --bg: #f4f7fa;
       --surface: #ffffff;
       --surface-soft: #eef3f8;
       --surface-teal: #eaf5f7;
@@ -32,13 +32,13 @@
       --teal-soft: #e5f5f8;
       --burgundy: #7a1c2e;
 
-      --max-w: 1200px;
+      --max-w: 1320px;
       --r-sm: 8px;
-      --r-md: 14px;
-      --r-lg: 22px;
+      --r-md: 12px;
+      --r-lg: 18px;
       --shadow-xs: 0 2px 10px rgba(10, 31, 52, 0.04);
       --shadow-sm: 0 8px 24px rgba(10, 31, 52, 0.05);
-      --shadow-md: 0 18px 44px rgba(10, 31, 52, 0.1);
+      --shadow-md: 0 18px 44px rgba(10, 31, 52, 0.09);
       --shadow-hero: 0 30px 68px rgba(3, 11, 20, 0.42);
     }
 
@@ -56,7 +56,7 @@
       font-family: "Noto Sans KR", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.74;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -67,7 +67,7 @@
     }
 
     .wrap {
-      width: min(var(--max-w), calc(100% - 48px));
+      width: min(var(--max-w), calc(100% - 64px));
       margin: 0 auto;
     }
 
@@ -83,12 +83,11 @@
       transition: width 0.08s linear;
     }
 
-    /* Reveal animation */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
@@ -96,7 +95,7 @@
       transform: translateY(0);
     }
 
-    /* Top University Bar */
+    /* Top University Strip */
     .univ-strip {
       background: var(--navy-deep);
       color: rgba(255, 255, 255, 0.9);
@@ -144,8 +143,8 @@
     }
 
     .univ-right {
-      color: rgba(226, 232, 240, 0.84);
-      font-size: 11.5px;
+      color: rgba(226, 232, 240, 0.85);
+      font-size: 12px;
       font-weight: 500;
     }
 
@@ -154,7 +153,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -164,7 +163,7 @@
       align-items: center;
       justify-content: space-between;
       min-height: 78px;
-      gap: 24px;
+      gap: 32px;
     }
 
     .brand {
@@ -204,7 +203,7 @@
     }
 
     .brand-title {
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--navy);
       letter-spacing: -0.015em;
@@ -221,14 +220,14 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 14px;
+      gap: 28px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--ink-sub);
     }
@@ -283,14 +282,14 @@
       color: #ffffff;
     }
 
-    /* Hero Section */
+    /* Hero Section - Wide Asymmetric Desktop Layout */
     .hero {
       position: relative;
-      padding: 98px 0 90px;
+      padding: 92px 0 84px;
       color: #ffffff;
       background:
-        radial-gradient(circle at 83% 20%, rgba(14, 116, 144, 0.44), transparent 46%),
-        radial-gradient(circle at 14% 88%, rgba(20, 53, 86, 0.8), transparent 54%),
+        radial-gradient(circle at 85% 20%, rgba(14, 116, 144, 0.44), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(20, 53, 86, 0.8), transparent 54%),
         linear-gradient(135deg, #05101d 0%, #0a1f34 55%, #112c47 100%);
       overflow: hidden;
     }
@@ -299,13 +298,13 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.26;
+      opacity: 0.24;
       z-index: 1;
     }
 
     .hero-orbit-slow {
-      transform-origin: 960px 140px;
-      animation: orbitSpin 42s linear infinite;
+      transform-origin: 1040px 150px;
+      animation: orbitSpin 44s linear infinite;
     }
 
     .hero-pulse {
@@ -326,8 +325,8 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 1.32fr 0.88fr;
-      gap: 54px;
+      grid-template-columns: 1.42fr 0.92fr;
+      gap: 60px;
       align-items: center;
     }
 
@@ -347,7 +346,7 @@
 
     .hero-en-serif {
       font-family: "Newsreader", Georgia, serif;
-      font-size: 18.5px;
+      font-size: 19px;
       font-style: italic;
       color: rgba(165, 243, 252, 0.9);
       margin-bottom: 10px;
@@ -355,18 +354,18 @@
     }
 
     .hero h1 {
-      font-size: clamp(32px, 4.3vw, 49px);
-      line-height: 1.18;
+      font-size: clamp(34px, 3.6vw, 52px);
+      line-height: 1.16;
       letter-spacing: -0.025em;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .hero-desc {
       font-size: 16.5px;
       color: rgba(241, 245, 249, 0.9);
-      max-width: 58ch;
+      max-width: 64ch;
       margin-bottom: 30px;
     }
 
@@ -374,7 +373,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .btn {
@@ -439,12 +438,6 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 5px 12px;
       border-radius: 999px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .hero-tag:hover {
-      border-color: rgba(165, 243, 252, 0.5);
-      background: rgba(14, 116, 144, 0.22);
     }
 
     .hero-panel {
@@ -497,7 +490,7 @@
     }
 
     .pillar {
-      padding: 16px 0;
+      padding: 15px 0;
       border-top: 1px solid var(--line);
       transition: transform 0.2s ease;
     }
@@ -519,7 +512,7 @@
       font-size: 15.5px;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .pillar-desc {
@@ -529,7 +522,7 @@
 
     /* Sections */
     section.sec {
-      padding: 92px 0;
+      padding: 86px 0;
     }
 
     section.sec-base {
@@ -548,9 +541,18 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .sec-head {
-      margin-bottom: 46px;
-      max-width: 72ch;
+    .sec-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head-copy {
+      max-width: 68ch;
     }
 
     .sec-kicker {
@@ -560,23 +562,31 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--teal-dark);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .sec-head h2 {
-      font-size: clamp(26px, 3.2vw, 36px);
+    .sec-head-copy h2 {
+      font-size: clamp(26px, 2.8vw, 35px);
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--navy);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
-    .sec-head p {
-      font-size: 15.5px;
+    .sec-head-copy p {
+      font-size: 15px;
       color: var(--muted);
     }
 
-    /* Interactive Glow Card Base */
+    .sec-aside-note {
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Glow effect */
     .glow-card {
       position: relative;
       overflow: hidden;
@@ -587,7 +597,7 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 50%),
+        360px circle at var(--mx, 50%) var(--my, 50%),
         rgba(14, 116, 144, 0.08),
         transparent 65%
       );
@@ -605,7 +615,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
     .research-card {
@@ -613,17 +623,17 @@
       border: 1px solid var(--line);
       border-top: 4px solid var(--navy);
       border-radius: var(--r-md);
-      padding: 32px;
+      padding: 30px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .research-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-md);
     }
 
@@ -678,18 +688,18 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 28px 32px;
+      padding: 26px 32px;
       box-shadow: var(--shadow-xs);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 28px;
     }
 
     .wf-step {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      padding-left: 15px;
+      padding-left: 16px;
       border-left: 3px solid var(--teal);
     }
 
@@ -713,23 +723,23 @@
       color: var(--muted);
     }
 
-    /* People Section */
+    /* People Section - Wide Desktop Layout */
     .pi-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-left: 5px solid var(--navy);
       border-radius: var(--r-lg);
-      padding: 38px;
-      margin-bottom: 44px;
+      padding: 36px 40px;
+      margin-bottom: 40px;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 184px 1fr;
-      gap: 36px;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
       align-items: start;
     }
 
     .pi-portrait {
-      width: 184px;
+      width: 200px;
       aspect-ratio: 3 / 4;
       border-radius: var(--r-md);
       overflow: hidden;
@@ -756,8 +766,13 @@
 
     .pi-head {
       padding-bottom: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .pi-role-pill {
@@ -768,7 +783,7 @@
       background: var(--teal-soft);
       padding: 3px 11px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .pi-name {
@@ -780,28 +795,37 @@
     .pi-affil {
       font-size: 14px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .pi-grid {
       display: grid;
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 32px;
       font-size: 14.5px;
     }
 
     .pi-row {
-      display: grid;
-      grid-template-columns: 132px 1fr;
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pi-row.full-span {
+      grid-column: 1 / -1;
     }
 
     .pi-label {
+      font-size: 12px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .pi-val {
       color: var(--ink-sub);
+      font-weight: 500;
     }
 
     .members-title {
@@ -965,7 +989,7 @@
       border: 1px solid var(--line);
       border-left: 4px solid var(--teal);
       border-radius: var(--r-md);
-      padding: 36px 32px;
+      padding: 36px 34px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -1034,10 +1058,10 @@
       text-decoration: underline;
     }
 
-    /* Join & Contact */
+    /* Join & Contact - Wide Desktop Layout */
     .join-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
       margin-bottom: 24px;
     }
@@ -1048,12 +1072,6 @@
       border-radius: var(--r-md);
       padding: 30px;
       box-shadow: var(--shadow-xs);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .join-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-sm);
     }
 
     .join-card h3 {
@@ -1072,29 +1090,32 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 28px 32px;
+      padding: 28px 34px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px 32px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 32px;
       font-size: 14.5px;
       box-shadow: var(--shadow-xs);
     }
 
     .contact-item strong {
-      color: var(--navy);
-      margin-right: 6px;
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
     }
 
     .contact-item span,
     .contact-item a {
-      color: var(--ink-sub);
+      color: var(--navy);
+      font-weight: 600;
     }
 
     /* Footer */
     footer {
       background: var(--navy-deep);
       color: rgba(255, 255, 255, 0.86);
-      padding: 42px 0;
+      padding: 40px 0;
       font-size: 13.5px;
       border-top: 2px solid var(--burgundy);
     }
@@ -1144,13 +1165,20 @@
       font-size: 13px;
     }
 
-    @media (max-width: 1060px) {
+    /* Tablet & Mobile Responsive Modes */
+    @media (max-width: 1100px) {
       .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-card {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 980px) {
+    @media (max-width: 960px) {
+      .wrap {
+        width: min(var(--max-w), calc(100% - 40px));
+      }
       .hero-grid,
       .research-grid,
       .workflow-box,
@@ -1159,28 +1187,37 @@
       }
       .pi-card {
         grid-template-columns: 1fr;
+        padding: 28px;
+      }
+      .pi-grid {
+        grid-template-columns: 1fr;
       }
       .pi-portrait {
         width: 152px;
       }
-      .contact-card {
-        grid-template-columns: 1fr;
+      .sec-head-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       }
       nav {
         display: none;
       }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 600px) {
       .wrap {
         width: calc(100% - 32px);
       }
-      .members-grid {
-        grid-template-columns: 1fr;
+      .hero {
+        padding: 64px 0 58px;
       }
-      .pi-row {
+      section.sec {
+        padding: 64px 0;
+      }
+      .members-grid,
+      .contact-card {
         grid-template-columns: 1fr;
-        gap: 3px;
       }
       .univ-strip-inner {
         flex-direction: column;
@@ -1245,21 +1282,21 @@
 
   <main id="top">
     <section class="hero">
-      <svg class="hero-bg-art" viewBox="0 0 1200 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="hero-bg-art" viewBox="0 0 1320 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <g class="hero-orbit-slow">
-          <circle cx="960" cy="140" r="190" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 6" />
-          <circle cx="840" cy="240" r="8" fill="#22d3ee" />
-          <circle cx="1060" cy="210" r="6" fill="#a5f3fc" />
-          <circle cx="910" cy="40" r="7" fill="#38bdf8" />
+          <circle cx="1040" cy="150" r="195" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6 6" />
+          <circle cx="910" cy="255" r="8" fill="#22d3ee" />
+          <circle cx="1150" cy="220" r="6" fill="#a5f3fc" />
+          <circle cx="990" cy="45" r="7" fill="#38bdf8" />
         </g>
         <g class="hero-pulse">
-          <circle cx="960" cy="140" r="120" stroke="#22d3ee" stroke-width="1.2" />
-          <circle cx="960" cy="140" r="52" stroke="#a5f3fc" stroke-width="1.5" />
-          <line x1="840" y1="240" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
-          <line x1="1060" y1="210" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
-          <line x1="910" y1="40" x2="960" y2="140" stroke="#22d3ee" stroke-width="1" />
+          <circle cx="1040" cy="150" r="120" stroke="#22d3ee" stroke-width="1.2" />
+          <circle cx="1040" cy="150" r="52" stroke="#a5f3fc" stroke-width="1.5" />
+          <line x1="910" y1="255" x2="1040" y2="150" stroke="#22d3ee" stroke-width="1" />
+          <line x1="1150" y1="220" x2="1040" y2="150" stroke="#22d3ee" stroke-width="1" />
+          <line x1="990" y1="45" x2="1040" y2="150" stroke="#22d3ee" stroke-width="1" />
         </g>
-        <path d="M80 520 C 260 440, 420 560, 620 470 S 960 460, 1140 380" stroke="#38bdf8" stroke-width="1.2" />
+        <path d="M90 520 C 280 440, 450 560, 660 470 S 1020 460, 1220 380" stroke="#38bdf8" stroke-width="1.2" />
       </svg>
 
       <div class="wrap hero-grid">
@@ -1290,10 +1327,13 @@
 
     <section id="research" class="sec sec-teal">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-kicker">RESEARCH</div>
-          <h2 id="resTitle"></h2>
-          <p id="resSub"></p>
+        <div class="sec-head-row reveal">
+          <div class="sec-head-copy">
+            <div class="sec-kicker">RESEARCH</div>
+            <h2 id="resTitle"></h2>
+            <p id="resSub"></p>
+          </div>
+          <div class="sec-aside-note">SIGNALING · TUMOR BIOLOGY · FUNCTIONAL ASSAYS</div>
         </div>
 
         <div class="research-grid reveal" id="researchGrid"></div>
@@ -1303,10 +1343,13 @@
 
     <section id="people" class="sec sec-base">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-kicker">PEOPLE</div>
-          <h2 id="peopleTitle"></h2>
-          <p id="peopleSub"></p>
+        <div class="sec-head-row reveal">
+          <div class="sec-head-copy">
+            <div class="sec-kicker">PEOPLE</div>
+            <h2 id="peopleTitle"></h2>
+            <p id="peopleSub"></p>
+          </div>
+          <div class="sec-aside-note">PI &amp; RESEARCHERS</div>
         </div>
 
         <div class="pi-card glow-card reveal" id="piBox"></div>
@@ -1318,10 +1361,13 @@
 
     <section id="publications" class="sec sec-navy">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-kicker">PUBLICATIONS</div>
-          <h2 id="pubTitle"></h2>
-          <p id="pubSub"></p>
+        <div class="sec-head-row reveal">
+          <div class="sec-head-copy">
+            <div class="sec-kicker">PUBLICATIONS</div>
+            <h2 id="pubTitle"></h2>
+            <p id="pubSub"></p>
+          </div>
+          <div class="sec-aside-note">PUBMED · GOOGLE SCHOLAR</div>
         </div>
 
         <div class="pub-bar reveal">
@@ -1348,10 +1394,13 @@
 
     <section id="join" class="sec sec-base">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-kicker">JOIN US &amp; CONTACT</div>
-          <h2 id="joinTitle"></h2>
-          <p id="joinSub"></p>
+        <div class="sec-head-row reveal">
+          <div class="sec-head-copy">
+            <div class="sec-kicker">JOIN US &amp; CONTACT</div>
+            <h2 id="joinTitle"></h2>
+            <p id="joinSub"></p>
+          </div>
+          <div class="sec-aside-note">JEUNGPYEONG CAMPUS</div>
         </div>
 
         <div class="join-grid reveal" id="joinGrid"></div>
@@ -1402,10 +1451,6 @@
           ko: "국립한국교통대학교 증평캠퍼스 생명관 224호",
           en: "Life Sciences Bldg. Rm. 224, KNUT Jeungpyeong Campus",
         },
-        address: {
-          ko: "27909 충청북도 증평군 대학로 61 (증평캠퍼스)",
-          en: "61 Daehak-ro, Jeungpyeong-eup, Jeungpyeong-gun, Chungbuk 27909, Korea",
-        },
         tel: "043-820-5254",
         email: "chosg@ut.ac.kr",
       },
@@ -1418,7 +1463,7 @@
           role: { ko: "박사과정", en: "Ph.D. Researcher" },
           dept: { ko: "", en: "" },
           topic: { ko: "", en: "" },
-          email: "",
+          email: "ashfaqalikhan@a.ut.ac.kr",
         },
         {
           initials: "KJ",
@@ -1556,7 +1601,6 @@
         ],
         contactOfficeLabel: "교수 연구실",
         contactLabLabel: "실험실",
-        contactAddrLabel: "캠퍼스 주소",
         contactTelLabel: "전화번호",
         contactEmailLabel: "문의 이메일",
         footerUnivName: "세포생물학 실험실 · 국립한국교통대학교 생명공학과",
@@ -1664,7 +1708,6 @@
         ],
         contactOfficeLabel: "Office",
         contactLabLabel: "Laboratory",
-        contactAddrLabel: "Campus Address",
         contactTelLabel: "Tel",
         contactEmailLabel: "E-mail",
         footerUnivName: "Cell Biology Lab · Dept. of Biotechnology, KNUT",
@@ -1767,11 +1810,10 @@
         .join("");
 
       document.getElementById("contactBox").innerHTML = `
-        <div class="contact-item"><strong>${escapeHtml(t.contactOfficeLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.office[lang])}</span></div>
-        <div class="contact-item"><strong>${escapeHtml(t.contactLabLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.labRoom[lang])}</span></div>
-        <div class="contact-item"><strong>${escapeHtml(t.contactAddrLabel)}:</strong><span>${escapeHtml(LAB_DATA.pi.address[lang])}</span></div>
-        <div class="contact-item"><strong>${escapeHtml(t.contactTelLabel)}:</strong><a href="tel:${escapeHtml(LAB_DATA.pi.tel)}">${escapeHtml(LAB_DATA.pi.tel)}</a></div>
-        <div class="contact-item"><strong>${escapeHtml(t.contactEmailLabel)}:</strong><a href="mailto:${escapeHtml(LAB_DATA.pi.email)}" style="color: var(--teal-dark); text-decoration: underline;">${escapeHtml(LAB_DATA.pi.email)}</a></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactOfficeLabel)}</strong><span>${escapeHtml(LAB_DATA.pi.office[lang])}</span></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactLabLabel)}</strong><span>${escapeHtml(LAB_DATA.pi.labRoom[lang])}</span></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactTelLabel)}</strong><a href="tel:${escapeHtml(LAB_DATA.pi.tel)}">${escapeHtml(LAB_DATA.pi.tel)}</a></div>
+        <div class="contact-item"><strong>${escapeHtml(t.contactEmailLabel)}</strong><a href="mailto:${escapeHtml(LAB_DATA.pi.email)}" style="color: var(--teal-dark); text-decoration: underline;">${escapeHtml(LAB_DATA.pi.email)}</a></div>
       `;
 
       document.getElementById("footerUnivName").textContent = t.footerUnivName;
@@ -1799,13 +1841,15 @@
         </div>
         <div>
           <div class="pi-head">
-            <div class="pi-role-pill">${escapeHtml(pi.roleBadge[lang])}</div>
-            <div class="pi-name">${escapeHtml(pi.name[lang])}</div>
+            <div>
+              <div class="pi-role-pill">${escapeHtml(pi.roleBadge[lang])}</div>
+              <div class="pi-name">${escapeHtml(pi.name[lang])}</div>
+            </div>
             <div class="pi-affil">${escapeHtml(pi.affil[lang])}</div>
           </div>
           <div class="pi-grid">
-            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelEdu)}</span><span class="pi-val">${escapeHtml(pi.education[lang])}</span></div>
-            <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelInterests)}</span><span class="pi-val">${escapeHtml(pi.interests[lang])}</span></div>
+            <div class="pi-row full-span"><span class="pi-label">${escapeHtml(t.labelEdu)}</span><span class="pi-val">${escapeHtml(pi.education[lang])}</span></div>
+            <div class="pi-row full-span"><span class="pi-label">${escapeHtml(t.labelInterests)}</span><span class="pi-val">${escapeHtml(pi.interests[lang])}</span></div>
             <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelOffice)}</span><span class="pi-val">${escapeHtml(pi.office[lang])}</span></div>
             <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelLab)}</span><span class="pi-val">${escapeHtml(pi.labRoom[lang])}</span></div>
             <div class="pi-row"><span class="pi-label">${escapeHtml(t.labelTel)}</span><span class="pi-val"><a href="tel:${escapeHtml(pi.tel)}">${escapeHtml(pi.tel)}</a></span></div>
